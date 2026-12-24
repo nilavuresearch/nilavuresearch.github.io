@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Nilavu emblem">
+  <defs>
+    <radialGradient id="lunarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="currentColor" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#lunarGlow)"/>
+  <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1" stroke-opacity="0.22"/>
+  <path d="M68 24C48.118 24 32 40.118 32 60C32 79.882 48.118 96 68 96C53.641 90.6 43.4 76.53 43.4 60C43.4 43.47 53.641 29.4 68 24Z" fill="currentColor"/>
+  <circle cx="76" cy="46" r="2.2" fill="currentColor" fill-opacity="0.85"/>
+</svg>
