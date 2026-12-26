@@ -158,7 +158,7 @@ export function ResearchPage() {
             Research · Post-LLM &amp; Verifiable Reasoning
           </p>
           <h1 className="font-editorial mt-5 max-w-[18ch] text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-[#f5f3ee]">
-            Moving past surface <em className="italic text-moon-silver">next-token guessing.</em>
+            Moving past surface <span className="text-moon-silver">next-token guessing.</span>
           </h1>
           <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.68] text-ash">
             This page documents the technical research directions pursued at Nilavu. We separate

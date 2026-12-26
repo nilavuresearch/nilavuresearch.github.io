@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { RouteLink, type NilavuRoute } from "../lib/router.tsx";
-import { LunarEclipse } from "../components/LunarEclipse.tsx";
 
-const ECLIPSE_LINKS: { label: string; to: NilavuRoute; note: string; pos: string }[] = [
-  { label: "How AI learns", to: "/research", note: "01", pos: "top-[16%] left-[2%]" },
-  { label: "Data sources", to: "/data", note: "02", pos: "top-[38%] left-[-4%]" },
-  { label: "Two-year path", to: "/roadmap", note: "03", pos: "top-[62%] left-[-1%]" },
-  { label: "Why Nilavu", to: "/principles", note: "04", pos: "top-[82%] left-[12%]" },
+const HERO_INDEX: { index: string; label: string; sub: string; to: NilavuRoute }[] = [
+  { index: "01", label: "How AI learns", sub: "Post-LLM research & reasoning", to: "/research" },
+  { index: "02", label: "Data sources", sub: "Audited open & public corpora", to: "/data" },
+  { index: "03", label: "Two-year path", sub: "Stingray v0.1 & lab horizon", to: "/roadmap" },
+  { index: "04", label: "Why Nilavu", sub: "Ownership, ethics & channels", to: "/principles" },
 ];
 
 const HOME_STATEMENTS = [
@@ -37,25 +35,25 @@ const HOME_STATEMENTS = [
 
 const INDEX_PAGES: { index: string; title: string; desc: string; to: NilavuRoute }[] = [
   {
-    index: "I",
+    index: "01",
     title: "Research",
     desc: "How we move beyond next-token prediction toward richer concepts and verifiable reasoning.",
     to: "/research",
   },
   {
-    index: "II",
+    index: "02",
     title: "Open Data",
     desc: "Every training source we audit, why provenance matters, and our commitment to attribution.",
     to: "/data",
   },
   {
-    index: "III",
+    index: "03",
     title: "Roadmap",
     desc: "Our two-year path from Stingray v0.1 onward—keeping unreleased work quiet until it’s ready.",
     to: "/roadmap",
   },
   {
-    index: "IV",
+    index: "04",
     title: "Principles",
     desc: "Why Nilavu stays 100% owned, debt-free, and committed to building strictly from scratch.",
     to: "/principles",
@@ -63,109 +61,78 @@ const INDEX_PAGES: { index: string; title: string; desc: string; to: NilavuRoute
 ];
 
 export function HomePage() {
-  const heroRef = useRef<HTMLElement | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const el = heroRef.current;
-      if (!el) return;
-      const height = Math.max(1, el.offsetHeight);
-      const raw = window.scrollY / (height * 0.92);
-      setScrollProgress(Math.min(1, Math.max(0, raw)));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <>
       {/* =====================================================================
-          HERO — Dark Obsidian Observatory with Interactive Lunar Eclipse
+          HERO — Clean Minimal Monumental Obsidian (Zero Eclipse, Zero Serif)
           ===================================================================== */}
       <section
-        ref={heroRef}
         aria-labelledby="hero-headline"
-        className="relative min-h-[100svh] overflow-hidden bg-obsidian text-moon-silver"
+        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-obsidian text-moon-silver"
       >
-        <div className="mx-auto grid min-h-[100svh] max-w-[1320px] grid-cols-1 items-center gap-8 px-5 pt-[104px] pb-14 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:pt-[84px] lg:pb-10">
-          {/* Left Editorial Statement */}
-          <div className="relative z-10 lg:col-span-6 xl:col-span-6">
-            <p className="font-mono text-[11px] tracking-[0.14em] text-gold uppercase">
-              Nilavu · Independent AI Research Lab · India
-            </p>
+        {/* Subtle hairline atmospheric top sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[62%] bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(216,224,235,0.065),transparent_70%)]"
+        />
 
-            <h1
-              id="hero-headline"
-              className="font-editorial mt-6 text-[clamp(2.85rem,6vw,5.4rem)] leading-[1.03] font-normal tracking-[-0.025em] text-[#f5f3ee]"
+        <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 pt-[118px] pb-14 sm:px-8 lg:px-12">
+          <p className="font-mono text-[11px] tracking-[0.14em] text-gold uppercase">
+            Nilavu · Independent AI Research Lab · India
+          </p>
+
+          <h1
+            id="hero-headline"
+            className="mt-7 max-w-[17ch] font-sans text-[clamp(2.7rem,6.4vw,5.6rem)] leading-[1.03] font-medium tracking-[-0.038em] text-[#f5f3ee]"
+          >
+            The future of AI should belong to more than a few places.
+          </h1>
+
+          <p className="mt-8 max-w-[56ch] text-[clamp(1.04rem,1.35vw,1.22rem)] leading-[1.65] font-normal text-ash">
+            Nilavu is an independent AI research lab in India, building from first principles toward
+            a future where frontier intelligence can be imagined and developed here—not only
+            elsewhere.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-4">
+            <a
+              href="#why"
+              className="link-underline text-[15px] font-medium text-[#f5f3ee] transition-colors hover:text-gold"
             >
-              The future of AI should belong to{" "}
-              <em className="italic text-moon-silver">more than a few places.</em>
-            </h1>
-
-            <p className="mt-7 max-w-[46ch] text-[clamp(1rem,1.28vw,1.15rem)] leading-[1.68] text-ash">
-              Nilavu is an independent AI research lab in India, building from first principles
-              toward a future where frontier intelligence can be imagined and developed here—not
-              only elsewhere.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-4">
-              <a
-                href="#why"
-                className="link-underline text-[15px] font-medium text-[#f5f3ee] transition-colors hover:text-gold"
-              >
-                <span>Why Nilavu exists</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <RouteLink
-                to="/research"
-                className="link-underline text-[15px] font-medium text-moon-silver/80 transition-colors hover:text-[#f5f3ee]"
-              >
-                <span>Explore our research</span>
-                <ArrowRight className="h-4 w-4" />
-              </RouteLink>
-            </div>
-          </div>
-
-          {/* Right Giant Interactive Lunar Eclipse Instrument */}
-          <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end">
-            <div className="relative w-full max-w-[440px] sm:max-w-[540px] lg:mr-[-14%] lg:w-[116%] lg:max-w-[740px]">
-              <LunarEclipse scrollProgress={scrollProgress} />
-
-              {/* Instrument Annotation Links (Desktop overlay mapped to orbit) */}
-              <div className="hidden lg:block" aria-label="Lunar research index">
-                {ECLIPSE_LINKS.map((item) => (
-                  <RouteLink
-                    key={item.to}
-                    to={item.to}
-                    className={`group absolute ${item.pos} flex items-center gap-2.5 rounded-full border border-moon-silver/15 bg-obsidian/75 px-3.5 py-1.5 backdrop-blur-md transition-all duration-200 hover:border-gold/70 hover:bg-obsidian`}
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold transition-transform duration-200 group-hover:scale-125" />
-                    <span className="font-mono text-[10px] tracking-[0.06em] text-moon-silver/55">
-                      {item.note}
-                    </span>
-                    <span className="text-[12.5px] font-medium whitespace-nowrap text-[#f5f3ee] transition-colors group-hover:text-gold">
-                      {item.label}
-                    </span>
-                  </RouteLink>
-                ))}
-              </div>
-            </div>
+              <span>Why Nilavu exists</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <RouteLink
+              to="/research"
+              className="link-underline text-[15px] font-medium text-moon-silver/80 transition-colors hover:text-[#f5f3ee]"
+            >
+              <span>Explore our research</span>
+              <ArrowRight className="h-4 w-4" />
+            </RouteLink>
           </div>
         </div>
 
-        {/* Mobile/Tablet Quick Eclipse Index Strip */}
-        <div className="relative z-10 mx-auto max-w-[1320px] border-t border-moon-silver/12 px-5 py-5 sm:px-8 lg:hidden">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-            {ECLIPSE_LINKS.map((item) => (
+        {/* Clean 4-Column Hairline Index Strip pinned at bottom of hero fold */}
+        <div className="relative z-10 border-t border-moon-silver/12">
+          <div className="mx-auto grid max-w-[1320px] grid-cols-1 divide-y divide-moon-silver/10 px-5 sm:grid-cols-2 sm:divide-y-0 sm:px-8 lg:grid-cols-4 lg:divide-x lg:px-12">
+            {HERO_INDEX.map((item) => (
               <RouteLink
                 key={item.to}
                 to={item.to}
-                className="flex items-center gap-2 text-sm text-moon-silver transition-colors hover:text-gold"
+                className="group flex flex-col justify-between gap-2 py-6 transition-colors hover:bg-white/[0.02] sm:px-5 lg:first:pl-0 lg:last:pr-0"
               >
-                <span className="font-mono text-[10px] text-gold">{item.note}</span>
-                <span>{item.label}</span>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] tracking-[0.08em] text-gold">
+                    {item.index}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-moon-silver/45 transition-all duration-200 group-hover:translate-x-1 group-hover:text-gold" />
+                </div>
+                <div>
+                  <span className="block text-[15px] font-medium text-[#f5f3ee] transition-colors group-hover:text-gold">
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] text-ash">{item.sub}</span>
+                </div>
               </RouteLink>
             ))}
           </div>
@@ -191,12 +158,12 @@ export function HomePage() {
               initial={{ y: 18 }}
               whileInView={{ y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-9"
             >
               <h2
                 id="why-title"
-                className="font-editorial max-w-[24ch] text-[clamp(2rem,4.3vw,3.65rem)] leading-[1.15] font-normal tracking-[-0.02em] text-ink"
+                className="max-w-[26ch] font-sans text-[clamp(1.95rem,4vw,3.35rem)] leading-[1.15] font-medium tracking-[-0.03em] text-ink"
               >
                 AI will shape how people learn, work, discover, and create. The ability to build it
                 should not be concentrated in only a few places.
@@ -211,7 +178,7 @@ export function HomePage() {
       </section>
 
       {/* =====================================================================
-          CHAPTER 02 — Warm Moonmilk Ivory: Start at the Roots (Open Editorial)
+          CHAPTER 02 — Warm Moonmilk Ivory: Start at the Roots
           ===================================================================== */}
       <section
         aria-labelledby="roots-title"
@@ -225,7 +192,7 @@ export function HomePage() {
               </p>
               <h2
                 id="roots-title"
-                className="font-editorial mt-3 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] font-normal tracking-[-0.02em] text-ink"
+                className="mt-3 font-sans text-[clamp(2.1rem,3.8vw,3.2rem)] leading-[1.08] font-medium tracking-[-0.03em] text-ink"
               >
                 Start at the roots.
               </h2>
@@ -242,13 +209,13 @@ export function HomePage() {
                 initial={{ y: 14 }}
                 whileInView={{ y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                 className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-baseline"
               >
                 <span className="font-mono text-[12px] tracking-[0.08em] text-gold-ink lg:col-span-2">
                   {item.index}
                 </span>
-                <h3 className="font-editorial text-[clamp(1.65rem,2.6vw,2.25rem)] leading-[1.15] font-normal text-ink lg:col-span-4">
+                <h3 className="font-sans text-[clamp(1.55rem,2.4vw,2.05rem)] leading-[1.18] font-medium tracking-[-0.025em] text-ink lg:col-span-4">
                   {item.title}
                 </h3>
                 <div className="lg:col-span-6">
@@ -287,7 +254,7 @@ export function HomePage() {
               </div>
               <h2
                 id="stingray-title"
-                className="font-editorial mt-5 text-[clamp(2.5rem,5.2vw,4.6rem)] leading-[1.04] font-normal tracking-[-0.025em] text-[#f5f3ee]"
+                className="mt-5 font-sans text-[clamp(2.4rem,5vw,4.3rem)] leading-[1.04] font-medium tracking-[-0.035em] text-[#f5f3ee]"
               >
                 Stingray v0.1
               </h2>
@@ -318,13 +285,13 @@ export function HomePage() {
       >
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="space-y-2 sm:space-y-3">
-            <p className="font-editorial text-[clamp(2.8rem,7.8vw,6.8rem)] leading-[0.98] font-normal tracking-[-0.03em]">
+            <p className="font-sans text-[clamp(2.6rem,7.2vw,6.2rem)] leading-[1.0] font-medium tracking-[-0.04em]">
               100% owned.
             </p>
-            <p className="font-editorial text-[clamp(2.8rem,7.8vw,6.8rem)] leading-[0.98] font-normal tracking-[-0.03em] text-moon-silver/80">
+            <p className="font-sans text-[clamp(2.6rem,7.2vw,6.2rem)] leading-[1.0] font-medium tracking-[-0.04em] text-moon-silver/75">
               Zero debt.
             </p>
-            <p className="font-editorial italic text-[clamp(2.8rem,7.8vw,6.8rem)] leading-[0.98] font-normal tracking-[-0.03em] text-gold">
+            <p className="font-sans text-[clamp(2.6rem,7.2vw,6.2rem)] leading-[1.0] font-medium tracking-[-0.04em] text-gold">
               Built from scratch.
             </p>
           </div>
@@ -357,7 +324,7 @@ export function HomePage() {
           </p>
           <h2
             id="deeper-title"
-            className="font-editorial mt-3 mb-12 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] font-normal tracking-[-0.02em] text-ink"
+            className="mt-3 mb-12 font-sans text-[clamp(2.1rem,3.8vw,3.2rem)] leading-[1.08] font-medium tracking-[-0.03em] text-ink"
           >
             Follow a question deeper.
           </h2>
@@ -370,7 +337,7 @@ export function HomePage() {
                 className="group grid gap-4 py-8 transition-colors duration-200 hover:bg-ivory-soft/70 sm:px-4 lg:grid-cols-12 lg:items-center"
               >
                 <span className="font-mono text-xs text-gold-ink lg:col-span-1">{page.index}</span>
-                <span className="font-editorial text-[clamp(1.75rem,3vw,2.6rem)] leading-none text-ink transition-transform duration-200 group-hover:translate-x-1 lg:col-span-4">
+                <span className="font-sans text-[clamp(1.65rem,2.6vw,2.25rem)] leading-none font-medium tracking-[-0.025em] text-ink transition-transform duration-200 group-hover:translate-x-1 lg:col-span-4">
                   {page.title}
                 </span>
                 <span className="max-w-[52ch] text-[15.5px] leading-[1.6] text-ink-soft lg:col-span-6">
@@ -395,7 +362,7 @@ export function HomePage() {
               <p className="font-mono text-[11px] tracking-[0.12em] text-gold uppercase">
                 Stay Close to the Work
               </p>
-              <h2 className="font-editorial mt-4 max-w-[20ch] text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.1] font-normal tracking-[-0.02em] text-[#f5f3ee]">
+              <h2 className="mt-4 max-w-[22ch] font-sans text-[clamp(2rem,4vw,3.3rem)] leading-[1.1] font-medium tracking-[-0.03em] text-[#f5f3ee]">
                 No loud launches. Follow the work as it matures.
               </h2>
             </div>

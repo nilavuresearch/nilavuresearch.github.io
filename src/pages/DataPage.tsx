@@ -85,7 +85,7 @@ export function DataPage() {
             Data · Provenance &amp; Permissions Ledger
           </p>
           <h1 className="font-editorial mt-5 max-w-[18ch] text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-[#f5f3ee]">
-            Only data we can <em className="italic text-moon-silver">account for.</em>
+            Only data we can <span className="text-moon-silver">account for.</span>
           </h1>
           <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.68] text-ash">
             Zero pirated scrapes. Zero distillation from closed APIs. Every candidate corpus is

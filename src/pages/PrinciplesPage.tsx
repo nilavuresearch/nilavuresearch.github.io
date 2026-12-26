@@ -39,7 +39,7 @@ export function PrinciplesPage() {
             Principles · How Nilavu Operates
           </p>
           <h1 className="font-editorial mt-5 max-w-[18ch] text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-[#f5f3ee]">
-            Independent by design, <em className="italic text-moon-silver">rooted in India.</em>
+            Independent by design, <span className="text-moon-silver">rooted in India.</span>
           </h1>
           <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.68] text-ash">
             Building frontier intelligence from India means holding ourselves to global scientific
