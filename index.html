@@ -1,696 +1,77 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nilavu — Independent AI Research</title>
-  <meta
-    name="description"
-    content="Nilavu is an independent AI research lab established December 2026, building foundation models from first principles in continuous latent and concept spaces."
-  />
-  <meta property="og:title" content="Nilavu — Independent AI Research" />
-  <meta
-    property="og:description"
-    content="Building foundation models from first principles—moving beyond surface next-token prediction toward continuous latent and concept spaces."
-  />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Crect width='120' height='120' rx='24' fill='%2307090e'/%3E%3Ccircle cx='60' cy='60' r='44' stroke='%23f0eee9' stroke-width='2' stroke-opacity='0.28'/%3E%3Cpath d='M68 24C48.118 24 32 40.118 32 60C32 79.882 48.118 96 68 96C53.641 90.6 43.4 76.53 43.4 60C43.4 43.47 53.641 29.4 68 24Z' fill='%23f0eee9'/%3E%3Ccircle cx='76' cy='46' r='2.8' fill='%23f0eee9'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="./styles.css" />
-</head>
-<body id="top">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nilavu — Building India's Frontier AI Beyond the Token</title>
+    <meta
+      name="description"
+      content="Nilavu is an independent AI research lab in India building post-LLM foundation models from scratch—NCM, LCM, LLM-JEPA, and RLVR—trained on audited open and public-domain data with 100% ownership and zero debt."
+    />
+    <meta name="author" content="Nilavu" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#05070c" />
 
-  <!-- Minimal Top Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Nilavu home">
-        <span class="brand-mark-wrap" aria-hidden="true">
-          <svg class="brand-mark" viewBox="0 0 120 120" fill="none">
-            <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.28"/>
-            <path d="M68 24C48.118 24 32 40.118 32 60C32 79.882 48.118 96 68 96C53.641 90.6 43.4 76.53 43.4 60C43.4 43.47 53.641 29.4 68 24Z" fill="currentColor"/>
-            <circle cx="76" cy="46" r="2.8" fill="currentColor" fill-opacity="0.9"/>
-          </svg>
-        </span>
-        <span class="brand-name">Nilavu</span>
-      </a>
+    <link rel="canonical" href="https://nilavuresearch.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#mandate">Mandate</a>
-        <a href="#philosophy">Philosophy</a>
-        <a href="#focus">Research</a>
-        <a href="#horizon">Horizon</a>
-        <a href="#channels">Links</a>
-      </nav>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nilavu" />
+    <meta property="og:url" content="https://nilavuresearch.github.io/" />
+    <meta property="og:title" content="Nilavu — Building India's Frontier AI Beyond the Token" />
+    <meta
+      property="og:description"
+      content="Independent AI research lab engineering post-LLM architectures (NCM, LCM, LLM-JEPA) and verifiable reasoning (RLVR) from scratch on audited open data. 100% owned. Zero debt."
+    />
 
-      <div class="header-actions">
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          type="button"
-          aria-label="Toggle reading theme"
-          title="Switch between obsidian and archival paper theme"
-        >
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span class="theme-label">Paper</span>
-        </button>
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Open navigation menu"
-        >
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@nilavuresearch" />
+    <meta name="twitter:title" content="Nilavu — Building India's Frontier AI Beyond the Token" />
+    <meta
+      name="twitter:description"
+      content="Post-LLM foundation models built from scratch in India. Stingray v0.1 in progress. 100% owned, zero debt, audited open data."
+    />
 
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <a href="#mandate">Mandate</a>
-      <a href="#philosophy">Philosophy</a>
-      <a href="#focus">Research</a>
-      <a href="#horizon">Horizon</a>
-      <a href="#channels">Links</a>
-    </div>
-  </header>
+    <!-- Fonts: Plus Jakarta Sans (Display) · Inter (Body) · JetBrains Mono (Technical) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas class="latent-canvas" id="latent-canvas" aria-hidden="true"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
-
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow mono reveal">
-            <span class="status-dot" aria-hidden="true"></span>
-            Independent AI Research Lab · Est. December 2026
-          </p>
-
-          <h1 id="hero-title" class="hero-title reveal">
-            Foundation models built<br />
-            <em>from first principles.</em>
-          </h1>
-
-          <p class="hero-lead reveal">
-            Nilavu studies architectures that move beyond surface next-token prediction—learning
-            and reasoning in continuous latent and concept spaces, initialized from zero and
-            grounded in verifiable data.
-          </p>
-
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#focus">Core Research</a>
-            <a class="btn btn-quiet" href="#horizon">Research Horizon <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-
-        <!-- Visual Anchor: Logo emblem framed as a lunar observatory plate -->
-        <figure class="hero-anchor reveal" aria-label="Nilavu visual emblem">
-          <div class="orbital-frame">
-            <div class="orbit orbit-outer" aria-hidden="true"></div>
-            <div class="orbit orbit-inner" aria-hidden="true"></div>
-            <div class="anchor-glow" aria-hidden="true"></div>
-            <svg class="anchor-logo" viewBox="0 0 120 120" fill="none" role="img" aria-label="Nilavu lunar mark">
-              <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.28"/>
-              <path d="M68 24C48.118 24 32 40.118 32 60C32 79.882 48.118 96 68 96C53.641 90.6 43.4 76.53 43.4 60C43.4 43.47 53.641 29.4 68 24Z" fill="currentColor"/>
-              <circle cx="76" cy="46" r="2.4" fill="currentColor" fill-opacity="0.9"/>
-            </svg>
-            <span class="axis-tick tick-n mono" aria-hidden="true">N</span>
-            <span class="axis-tick tick-s mono" aria-hidden="true">S</span>
-            <span class="axis-tick tick-e mono" aria-hidden="true">Latent</span>
-            <span class="axis-tick tick-w mono" aria-hidden="true">Concept</span>
-          </div>
-          <figcaption class="anchor-caption mono">
-            Fig. 00 — Nilavu · Independent Research Monograph
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- Quiet Metadata Ledger -->
-      <div class="container hero-ledger">
-        <div class="ledger-item">
-          <span class="ledger-key mono">Initialization</span>
-          <span class="ledger-val">Strictly random</span>
-        </div>
-        <div class="ledger-item">
-          <span class="ledger-key mono">Paradigm</span>
-          <span class="ledger-val">LLM-JEPA &amp; LCMs</span>
-        </div>
-        <div class="ledger-item">
-          <span class="ledger-key mono">Active Work</span>
-          <span class="ledger-val">Stingray v0.1</span>
-        </div>
-        <div class="ledger-item">
-          <span class="ledger-key mono">Status</span>
-          <span class="ledger-val">Early-stage · Open rigor</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 / Mandate -->
-    <section class="section rule-top" id="mandate" aria-labelledby="mandate-heading">
-      <div class="container two-col">
-        <div class="col-index">
-          <span class="section-num mono">01</span>
-          <h2 id="mandate-heading" class="section-label">Mandate</h2>
-        </div>
-
-        <div class="col-body reveal">
-          <p class="editorial-statement">
-            Modern language modeling treats intelligence as a sequence of local lexical guesses.
-            Nilavu investigates a quieter, harder premise: that durable reasoning emerges when
-            models learn to predict and compose meaning inside structured continuous spaces.
-          </p>
-          <p class="body-copy">
-            Established in December 2026 as an independent AI research lab, Nilavu operates outside
-            commercial release cycles and benchmark theater. We own our architectures, data
-            pipelines, and model weights end-to-end—documenting what holds up under ablation and
-            publishing our work openly as it matures.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 / Research Philosophy -->
-    <section class="section rule-top" id="philosophy" aria-labelledby="philosophy-heading">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-num mono">02</span>
-          <div>
-            <h2 id="philosophy-heading" class="section-title">Research Philosophy</h2>
-            <p class="section-subtitle">
-              Three non-negotiable constraints that govern every pipeline, training run, and
-              technical log produced at Nilavu.
-            </p>
-          </div>
-        </div>
-
-        <div class="principles-grid">
-          <article class="principle reveal">
-            <div class="principle-head">
-              <span class="mono principle-idx">I</span>
-              <span class="mono principle-tag">Initialization</span>
-            </div>
-            <h3 class="principle-title">Strictly From Scratch</h3>
-            <p class="principle-copy">
-              Every model starts from random initialization. Zero weight copying, zero fine-tuning
-              wrappers around existing models, and zero synthetic distillation from proprietary APIs.
-            </p>
-          </article>
-
-          <article class="principle reveal">
-            <div class="principle-head">
-              <span class="mono principle-idx">II</span>
-              <span class="mono principle-tag">Provenance</span>
-            </div>
-            <h3 class="principle-title">Clean Data Discipline</h3>
-            <p class="principle-copy">
-              We favor curated, verifiable, and legally clean training corpora over indiscriminate
-              scraped noise. Data quality and lineage are first-class research variables, not an
-              afterthought.
-            </p>
-          </article>
-
-          <article class="principle reveal">
-            <div class="principle-head">
-              <span class="mono principle-idx">III</span>
-              <span class="mono principle-tag">Verification</span>
-            </div>
-            <h3 class="principle-title">Open Technical Rigor</h3>
-            <p class="principle-copy">
-              Honest engineering documentation, reproducible experiments, and independent ownership
-              of architectures, data pipelines, and weights—including negative results and ablations.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / Core Scientific Focus -->
-    <section class="section rule-top" id="focus" aria-labelledby="focus-heading">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-num mono">03</span>
-          <div>
-            <h2 id="focus-heading" class="section-title">Core Scientific Focus</h2>
-            <p class="section-subtitle">
-              Two complementary lines of inquiry aimed at shifting representation and reasoning from
-              discrete surface tokens to continuous semantic geometry.
-            </p>
-          </div>
-        </div>
-
-        <!-- Pillar descriptions -->
-        <div class="pillars-grid">
-          <article class="pillar reveal">
-            <p class="mono pillar-kicker">Line A · Representation Learning</p>
-            <h3 class="pillar-title">LLM-JEPA</h3>
-            <p class="pillar-full">Joint-Embedding Predictive Architectures for Language</p>
-            <p class="pillar-copy">
-              Pairing generative modeling with embedding-space prediction across views so models
-              learn structured semantic representations rather than memorizing surface token
-              statistics. By predicting abstract latent targets instead of raw token noise alone,
-              the objective encourages invariance to phrasing and fidelity to underlying meaning.
-            </p>
-          </article>
-
-          <article class="pillar reveal">
-            <p class="mono pillar-kicker">Line B · Reasoning Architecture</p>
-            <h3 class="pillar-title">Large Concept Models</h3>
-            <p class="pillar-full">Reasoning Directly in Semantic Concept Space (LCMs)</p>
-            <p class="pillar-copy">
-              Modeling and reasoning directly over higher-level semantic concept representations
-              instead of brittle, step-by-step subword token chains. Treating concepts as the
-              primary unit of computation decouples abstract planning from lexical surface form and
-              opens a path toward more coherent long-horizon thought.
-            </p>
-          </article>
-        </div>
-
-        <!-- Interactive Conceptual Diagram -->
-        <div class="schematic-card reveal" aria-labelledby="schematic-title">
-          <div class="schematic-top">
-            <div>
-              <p class="mono schematic-label">Conceptual Schematic · Non-Empirical Comparison</p>
-              <h3 id="schematic-title" class="schematic-title">
-                From surface token prediction to concept-space reasoning
-              </h3>
-            </div>
-
-            <div class="mode-tabs" role="tablist" aria-label="Architecture comparison">
-              <button
-                class="mode-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-ar"
-                id="tab-ar"
-                data-mode="ar"
-                type="button"
-              >
-                Token-by-Token
-              </button>
-              <button
-                class="mode-tab is-active"
-                role="tab"
-                aria-selected="true"
-                aria-controls="panel-jepa"
-                id="tab-jepa"
-                data-mode="jepa"
-                type="button"
-              >
-                LLM-JEPA
-              </button>
-              <button
-                class="mode-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-lcm"
-                id="tab-lcm"
-                data-mode="lcm"
-                type="button"
-              >
-                Concept Space (LCM)
-              </button>
-            </div>
-          </div>
-
-          <div class="schematic-stage">
-            <!-- Panel: Surface Autoregression -->
-            <div class="schematic-panel" id="panel-ar" role="tabpanel" aria-labelledby="tab-ar" hidden>
-              <svg class="arch-svg" viewBox="0 0 860 220" fill="none" role="img" aria-label="Diagram of standard autoregressive next-token prediction">
-                <defs>
-                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" fill-opacity="0.45"/>
-                  </marker>
-                </defs>
-                <!-- Token sequence -->
-                <g class="node" transform="translate(50,82)">
-                  <rect width="106" height="56" rx="4" class="node-box"/>
-                  <text x="53" y="25" text-anchor="middle" class="node-mono">t₁</text>
-                  <text x="53" y="42" text-anchor="middle" class="node-sub">subword</text>
-                </g>
-                <g class="node" transform="translate(216,82)">
-                  <rect width="106" height="56" rx="4" class="node-box"/>
-                  <text x="53" y="25" text-anchor="middle" class="node-mono">t₂</text>
-                  <text x="53" y="42" text-anchor="middle" class="node-sub">subword</text>
-                </g>
-                <g class="node" transform="translate(382,82)">
-                  <rect width="106" height="56" rx="4" class="node-box"/>
-                  <text x="53" y="25" text-anchor="middle" class="node-mono">t₃</text>
-                  <text x="53" y="42" text-anchor="middle" class="node-sub">subword</text>
-                </g>
-                <g class="node" transform="translate(548,82)">
-                  <rect width="106" height="56" rx="4" class="node-box node-dashed"/>
-                  <text x="53" y="25" text-anchor="middle" class="node-mono">tₙ₊₁</text>
-                  <text x="53" y="42" text-anchor="middle" class="node-sub">next token</text>
-                </g>
-                <g class="node" transform="translate(706,82)">
-                  <rect width="104" height="56" rx="4" class="node-box node-subtle"/>
-                  <text x="52" y="25" text-anchor="middle" class="node-mono">CE Loss</text>
-                  <text x="52" y="42" text-anchor="middle" class="node-sub">surface vocab</text>
-                </g>
-                <line x1="156" y1="110" x2="212" y2="110" class="edge" marker-end="url(#arrow-muted)"/>
-                <line x1="322" y1="110" x2="378" y2="110" class="edge" marker-end="url(#arrow-muted)"/>
-                <line x1="488" y1="110" x2="544" y2="110" class="edge" marker-end="url(#arrow-muted)"/>
-                <line x1="654" y1="110" x2="702" y2="110" class="edge" marker-end="url(#arrow-muted)"/>
-                <text x="430" y="182" text-anchor="middle" class="diagram-caption">
-                  Baseline paradigm: objective operates purely over discrete lexical tokens without an explicit embedding-space target.
-                </text>
-              </svg>
-              <div class="schematic-notes">
-                <div>
-                  <span class="mono note-key">Unit of Prediction</span>
-                  <span class="note-val">Discrete subword token</span>
-                </div>
-                <div>
-                  <span class="mono note-key">Primary Limitation</span>
-                  <span class="note-val">Allocates capacity to surface phrasing and local lexical statistics</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel: LLM-JEPA -->
-            <div class="schematic-panel" id="panel-jepa" role="tabpanel" aria-labelledby="tab-jepa">
-              <svg class="arch-svg" viewBox="0 0 860 250" fill="none" role="img" aria-label="Diagram of LLM-JEPA joint embedding predictive architecture for language">
-                <defs>
-                  <marker id="arrow-jepa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" fill-opacity="0.72"/>
-                  </marker>
-                </defs>
-                <!-- Context view -->
-                <g class="node" transform="translate(36,36)">
-                  <rect width="128" height="54" rx="4" class="node-box"/>
-                  <text x="64" y="24" text-anchor="middle" class="node-mono">View A (Text)</text>
-                  <text x="64" y="40" text-anchor="middle" class="node-sub">context sequence</text>
-                </g>
-                <g class="node" transform="translate(216,36)">
-                  <rect width="140" height="54" rx="4" class="node-box node-accent"/>
-                  <text x="70" y="24" text-anchor="middle" class="node-mono">Encoder fθ</text>
-                  <text x="70" y="40" text-anchor="middle" class="node-sub">latent representation</text>
-                </g>
-                <g class="node" transform="translate(412,36)">
-                  <rect width="136" height="54" rx="4" class="node-box node-accent"/>
-                  <text x="68" y="24" text-anchor="middle" class="node-mono">Predictor gφ</text>
-                  <text x="68" y="40" text-anchor="middle" class="node-sub">embedding space</text>
-                </g>
-                <g class="node" transform="translate(608,78)">
-                  <rect width="196" height="62" rx="4" class="node-box node-highlight"/>
-                  <text x="98" y="26" text-anchor="middle" class="node-mono">JEPA Alignment Loss</text>
-                  <text x="98" y="44" text-anchor="middle" class="node-sub">D(ẑ_target, z_target)</text>
-                </g>
-                <!-- Target view -->
-                <g class="node" transform="translate(36,142)">
-                  <rect width="128" height="54" rx="4" class="node-box"/>
-                  <text x="64" y="24" text-anchor="middle" class="node-mono">View B (Target)</text>
-                  <text x="64" y="40" text-anchor="middle" class="node-sub">paired semantic view</text>
-                </g>
-                <g class="node" transform="translate(216,142)">
-                  <rect width="140" height="54" rx="4" class="node-box"/>
-                  <text x="70" y="24" text-anchor="middle" class="node-mono">Target Enc. fξ</text>
-                  <text x="70" y="40" text-anchor="middle" class="node-sub">stop-grad / EMA view</text>
-                </g>
-                <!-- Generative branch -->
-                <g class="node" transform="translate(412,142)">
-                  <rect width="136" height="54" rx="4" class="node-box node-subtle"/>
-                  <text x="68" y="24" text-anchor="middle" class="node-mono">Generative Head</text>
-                  <text x="68" y="40" text-anchor="middle" class="node-sub">next-token objective</text>
-                </g>
-
-                <!-- Edges -->
-                <line x1="164" y1="63" x2="212" y2="63" class="edge edge-active" marker-end="url(#arrow-jepa)"/>
-                <line x1="356" y1="63" x2="408" y2="63" class="edge edge-active" marker-end="url(#arrow-jepa)"/>
-                <path d="M 548 63 L 578 63 L 578 96 L 604 96" class="edge edge-active" marker-end="url(#arrow-jepa)"/>
-                <line x1="164" y1="169" x2="212" y2="169" class="edge" marker-end="url(#arrow-jepa)"/>
-                <path d="M 356 169 L 382 169 L 382 122 L 604 122" class="edge edge-dashed" marker-end="url(#arrow-jepa)"/>
-                <path d="M 356 76 L 386 76 L 386 169 L 408 169" class="edge" marker-end="url(#arrow-jepa)"/>
-
-                <text x="430" y="226" text-anchor="middle" class="diagram-caption">
-                  LLM-JEPA: pairs standard generative modeling with predictive alignment in abstract embedding space across paired views.
-                </text>
-              </svg>
-              <div class="schematic-notes">
-                <div>
-                  <span class="mono note-key">Core Mechanism</span>
-                  <span class="note-val">Joint generative + embedding-space prediction across views</span>
-                </div>
-                <div>
-                  <span class="mono note-key">Research Aim</span>
-                  <span class="note-val">Structured semantic representations beyond surface token memorization</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel: LCM -->
-            <div class="schematic-panel" id="panel-lcm" role="tabpanel" aria-labelledby="tab-lcm" hidden>
-              <svg class="arch-svg" viewBox="0 0 860 220" fill="none" role="img" aria-label="Diagram of Large Concept Model reasoning in continuous concept space">
-                <defs>
-                  <marker id="arrow-lcm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" fill-opacity="0.72"/>
-                  </marker>
-                </defs>
-                <g class="node" transform="translate(40,80)">
-                  <rect width="122" height="58" rx="4" class="node-box"/>
-                  <text x="61" y="26" text-anchor="middle" class="node-mono">Input Text</text>
-                  <text x="61" y="42" text-anchor="middle" class="node-sub">surface language</text>
-                </g>
-                <g class="node" transform="translate(208,80)">
-                  <rect width="136" height="58" rx="4" class="node-box node-accent"/>
-                  <text x="68" y="26" text-anchor="middle" class="node-mono">Concept Enc.</text>
-                  <text x="68" y="42" text-anchor="middle" class="node-sub">c₁, c₂, …, cₖ ∈ ℝᵈ</text>
-                </g>
-                <g class="node" transform="translate(392,66)">
-                  <rect width="194" height="86" rx="4" class="node-box node-highlight"/>
-                  <text x="97" y="28" text-anchor="middle" class="node-mono">Concept Backbone</text>
-                  <text x="97" y="47" text-anchor="middle" class="node-sub">continuous latent reasoning</text>
-                  <circle cx="64" cy="66" r="3" fill="currentColor" fill-opacity="0.75"/>
-                  <circle cx="97" cy="66" r="3" fill="currentColor" fill-opacity="0.95"/>
-                  <circle cx="130" cy="66" r="3" fill="currentColor" fill-opacity="0.75"/>
-                  <line x1="67" y1="66" x2="94" y2="66" stroke="currentColor" stroke-opacity="0.45"/>
-                  <line x1="100" y1="66" x2="127" y2="66" stroke="currentColor" stroke-opacity="0.45"/>
-                </g>
-                <g class="node" transform="translate(634,80)">
-                  <rect width="128" height="58" rx="4" class="node-box node-accent"/>
-                  <text x="64" y="26" text-anchor="middle" class="node-mono">Concept Dec.</text>
-                  <text x="64" y="42" text-anchor="middle" class="node-sub">realize expression</text>
-                </g>
-                <line x1="162" y1="109" x2="204" y2="109" class="edge edge-active" marker-end="url(#arrow-lcm)"/>
-                <line x1="344" y1="109" x2="388" y2="109" class="edge edge-active" marker-end="url(#arrow-lcm)"/>
-                <line x1="586" y1="109" x2="630" y2="109" class="edge edge-active" marker-end="url(#arrow-lcm)"/>
-                <text x="430" y="186" text-anchor="middle" class="diagram-caption">
-                  Large Concept Model: plans and transitions over higher-level semantic concepts before decoding back to surface text.
-                </text>
-              </svg>
-              <div class="schematic-notes">
-                <div>
-                  <span class="mono note-key">Unit of Reasoning</span>
-                  <span class="note-val">Continuous semantic concept vectors</span>
-                </div>
-                <div>
-                  <span class="mono note-key">Research Aim</span>
-                  <span class="note-val">Abstract planning decoupled from step-by-step subword token chains</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / Research Horizon -->
-    <section class="section rule-top" id="horizon" aria-labelledby="horizon-heading">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-num mono">04</span>
-          <div>
-            <h2 id="horizon-heading" class="section-title">Research Horizon</h2>
-            <p class="section-subtitle">
-              A deliberate sequence of milestones moving from foundational ablations to full-scale
-              conceptual modeling.
-            </p>
-          </div>
-        </div>
-
-        <ol class="timeline">
-          <li class="timeline-row reveal is-current">
-            <div class="timeline-meta">
-              <span class="mono stage-code">Stage 01</span>
-              <span class="status-pill status-active mono">
-                <span class="status-dot" aria-hidden="true"></span>
-                In Progress
-              </span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Stingray v0.1</h3>
-              <p class="timeline-copy">
-                Early foundational work—building clean-data pipelines, compact from-scratch
-                pretraining runs, and baseline LLM-JEPA ablations. Focus is on pipeline
-                correctness, reproducibility, and clear empirical signal before scaling.
-              </p>
-              <ul class="scope-list mono">
-                <li>Clean-data curation &amp; verification</li>
-                <li>Compact from-scratch pretraining</li>
-                <li>Baseline LLM-JEPA ablations</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="timeline-row reveal">
-            <div class="timeline-meta">
-              <span class="mono stage-code">Stage 02</span>
-              <span class="status-pill mono">Upcoming</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Stingray Series</h3>
-              <p class="timeline-copy">
-                Scaling latent predictive and concept-space models with open technical logs and
-                released weights. Designed to map how representation quality and reasoning evolve
-                under disciplined compute and clean corpora.
-              </p>
-              <ul class="scope-list mono">
-                <li>Scaled latent predictive training</li>
-                <li>Open technical logs</li>
-                <li>Released from-scratch weights</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="timeline-row reveal">
-            <div class="timeline-meta">
-              <span class="mono stage-code">Stage 03</span>
-              <span class="status-pill mono">Long-Term Horizon</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-title">Carina</h3>
-              <p class="timeline-copy">
-                Full-scale conceptual foundation model built end-to-end on Nilavu's research stack—
-                unifying clean data provenance, latent predictive objectives, and native
-                concept-space reasoning.
-              </p>
-              <ul class="scope-list mono">
-                <li>End-to-end Nilavu stack</li>
-                <li>Native concept-space modeling</li>
-                <li>Full-scale foundation architecture</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 05 / Note on Early-Stage Honesty -->
-    <section class="section rule-top" aria-labelledby="note-heading">
-      <div class="container two-col">
-        <div class="col-index">
-          <span class="section-num mono">05</span>
-          <h2 id="note-heading" class="section-label">Transparency</h2>
-        </div>
-
-        <div class="col-body reveal">
-          <div class="transparency-box">
-            <p class="mono transparency-kicker">Lab Status · December 2026</p>
-            <p class="body-copy">
-              Nilavu is a newly established, early-stage independent research lab. We publish no
-              speculative benchmark tables, no projected capability claims, and no marketing demos.
-              When Stingray v0.1 baselines and technical notes are ready for scrutiny, they will be
-              linked directly from our public GitHub and Hugging Face organizations.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 / Official Channels -->
-    <section class="section rule-top" id="channels" aria-labelledby="channels-heading">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-num mono">06</span>
-          <div>
-            <h2 id="channels-heading" class="section-title">Official Channels</h2>
-            <p class="section-subtitle">
-              Follow technical releases, code repositories, model weights, and research notes.
-            </p>
-          </div>
-        </div>
-
-        <div class="channels-grid">
-          <a
-            class="channel-card reveal"
-            href="https://github.com/nilavuresearch"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="channel-top">
-              <span class="mono channel-idx">Code &amp; Pipelines</span>
-              <span class="channel-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="channel-name">GitHub</h3>
-            <p class="mono channel-handle">github.com/nilavuresearch</p>
-          </a>
-
-          <a
-            class="channel-card reveal"
-            href="https://huggingface.co/nilavuresearch"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="channel-top">
-              <span class="mono channel-idx">Weights &amp; Datasets</span>
-              <span class="channel-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="channel-name">Hugging Face</h3>
-            <p class="mono channel-handle">huggingface.co/nilavuresearch</p>
-          </a>
-
-          <a
-            class="channel-card reveal"
-            href="https://x.com/nilavuresearch"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="channel-top">
-              <span class="mono channel-idx">Notes &amp; Updates</span>
-              <span class="channel-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="channel-name">X</h3>
-            <p class="mono channel-handle">x.com/nilavuresearch</p>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer rule-top">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <svg class="footer-mark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-          <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.28"/>
-          <path d="M68 24C48.118 24 32 40.118 32 60C32 79.882 48.118 96 68 96C53.641 90.6 43.4 76.53 43.4 60C43.4 43.47 53.641 29.4 68 24Z" fill="currentColor"/>
-          <circle cx="76" cy="46" r="2.8" fill="currentColor" fill-opacity="0.9"/>
-        </svg>
-        <div>
-          <p class="footer-name">Nilavu</p>
-          <p class="footer-meta mono">Independent AI Research Lab · Est. December 2026</p>
-        </div>
-      </div>
-
-      <div class="footer-links mono">
-        <a href="https://github.com/nilavuresearch" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://huggingface.co/nilavuresearch" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-        <a href="https://x.com/nilavuresearch" target="_blank" rel="noopener noreferrer">X</a>
-      </div>
-
-      <p class="footer-copy mono">© 2026 Nilavu</p>
-    </div>
-  </footer>
-
-  <script src="./script.js"></script>
-</body>
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ResearchOrganization",
+        "name": "Nilavu",
+        "url": "https://nilavuresearch.github.io/",
+        "description": "Independent AI research lab building India's frontier AI with post-LLM architectures (NCM, LCM, LLM-JEPA), RLVR/self-play, and audited open/public-domain data.",
+        "foundingDate": "2026-12",
+        "foundingLocation": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "sameAs": [
+          "https://github.com/nilavuresearch",
+          "https://huggingface.co/nilavuresearch",
+          "https://x.com/nilavuresearch"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Nilavu — Building India's Frontier AI Beyond the Token</h1>
+      <p>
+        Independent AI research lab engineering post-LLM foundation models (NCM, LCM, LLM-JEPA)
+        and verifiable reasoning (RLVR) from scratch on audited open data. Active prototype: Stingray v0.1.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
