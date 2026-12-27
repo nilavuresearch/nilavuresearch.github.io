@@ -83,7 +83,7 @@ export function HomePage() {
 
           <h1
             id="hero-headline"
-            className="mt-7 max-w-[17ch] font-sans text-[clamp(2.7rem,6.4vw,5.6rem)] leading-[1.03] font-medium tracking-[-0.038em] text-[#f5f3ee]"
+            className="mt-7 max-w-[17ch] font-serif text-[clamp(2.7rem,6.2vw,5.4rem)] leading-[1.06] font-normal tracking-[-0.02em] text-[#f5f3ee]"
           >
             The future of AI should belong to more than a few places.
           </h1>
@@ -285,13 +285,13 @@ export function HomePage() {
       >
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="space-y-2 sm:space-y-3">
-            <p className="font-sans text-[clamp(2.6rem,7.2vw,6.2rem)] leading-[1.0] font-medium tracking-[-0.04em]">
+            <p className="font-serif text-[clamp(2.6rem,7vw,6rem)] leading-[1.04] font-normal tracking-[-0.025em]">
               100% owned.
             </p>
-            <p className="font-sans text-[clamp(2.6rem,7.2vw,6.2rem)] leading-[1.0] font-medium tracking-[-0.04em] text-moon-silver/75">
+            <p className="font-serif text-[clamp(2.6rem,7vw,6rem)] leading-[1.04] font-normal tracking-[-0.025em] text-moon-silver/75">
               Zero debt.
             </p>
-            <p className="font-sans text-[clamp(2.6rem,7.2vw,6.2rem)] leading-[1.0] font-medium tracking-[-0.04em] text-gold">
+            <p className="font-serif text-[clamp(2.6rem,7vw,6rem)] leading-[1.04] font-normal tracking-[-0.025em] text-gold">
               Built from scratch.
             </p>
           </div>

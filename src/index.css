@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Google Sans Text", "Google Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Observatory Dark Tokens */
@@ -55,6 +55,7 @@
   h1,
   h2,
   h3 {
+    font-family: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, sans-serif;
     text-wrap: balance;
   }
 
@@ -63,15 +64,15 @@
   }
 
   .font-editorial {
-    font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: -0.03em;
+    font-family: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
   .font-editorial-sm {
-    font-family: var(--font-sans);
+    font-family: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, sans-serif;
     font-weight: 500;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.015em;
   }
 
   a:focus-visible,
