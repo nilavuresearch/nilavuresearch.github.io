@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: "Google Sans Text", "Google Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Google Sans Flex", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Observatory Dark Tokens */
@@ -46,7 +46,8 @@
   body {
     margin: 0;
     background-color: var(--color-obsidian);
-    font-family: var(--font-sans);
+    font-family: "Google Sans Flex", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-variation-settings: "ROND" 50;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -55,7 +56,8 @@
   h1,
   h2,
   h3 {
-    font-family: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Google Sans Flex", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-variation-settings: "ROND" 75;
     text-wrap: balance;
   }
 
@@ -64,13 +66,15 @@
   }
 
   .font-editorial {
-    font-family: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Google Sans Flex", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-variation-settings: "ROND" 75;
     font-weight: 400;
     letter-spacing: -0.02em;
   }
 
   .font-editorial-sm {
-    font-family: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Google Sans Flex", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-variation-settings: "ROND" 65;
     font-weight: 500;
     letter-spacing: -0.015em;
   }
