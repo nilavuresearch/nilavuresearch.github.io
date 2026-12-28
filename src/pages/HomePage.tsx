@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   BookOpen,
   Compass,
-  Cpu,
   Database,
   FileCheck2,
   GitBranch,
@@ -13,7 +12,6 @@ import {
   Lock,
   Scale,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { RouteLink, type NilavuRoute } from "../lib/router.tsx";
 import { NilavuMark } from "../components/NilavuMark.tsx";
@@ -186,10 +184,10 @@ export function HomePage() {
   return (
     <>
       {/* =====================================================================
-          1. HERO — Cream Paper Grid, Asymmetric 2-Column Split
+          1. HERO — Cream Paper Grid, Centered Manifesto Layout
           ===================================================================== */}
-      <section className="paper-grid relative overflow-hidden bg-background pt-[132px] pb-20 sm:pt-[152px] sm:pb-24 lg:min-h-[820px] lg:pt-[164px]">
-        {/* Subtle ambient warm glows */}
+      <section className="paper-grid relative flex min-h-[min(calc(100svh-3.5rem),760px)] items-center overflow-hidden bg-background pt-[108px] pb-16 sm:pt-[118px] sm:pb-20">
+        {/* Subtle ambient warm glows matching site vibe */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-secondary/90 blur-3xl"
@@ -199,112 +197,43 @@ export function HomePage() {
           className="pointer-events-none absolute top-16 -right-24 h-[440px] w-[440px] rounded-full bg-accent/60 blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column */}
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-foreground uppercase shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-gold-ink" />
-              <span>Est. 2026 · Independent AI Lab · India</span>
-            </div>
-
-            <h1 className="mt-7 text-5xl leading-[0.98] font-semibold tracking-[-0.03em] text-foreground sm:text-6xl lg:text-[4.75rem]">
-              The future of AI should belong to{" "}
-              <span className="italic font-normal text-primary">more than a few places.</span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Nilavu is an independent AI research lab in India, building frontier intelligence
-              from first principles—100% owned, zero debt, and grounded in audited open data.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <RouteLink
-                to="/research"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:bg-primary-deep hover:shadow-lift"
-              >
-                <span>Explore research</span>
-                <ArrowRight className="h-4 w-4" />
-              </RouteLink>
-              <RouteLink
-                to="/principles"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary"
-              >
-                <span>Why Nilavu exists</span>
-              </RouteLink>
-            </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card px-4 py-1.5 font-[family-name:var(--font-mono)] text-[11px] font-medium tracking-[0.06em] text-foreground shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold-ink" aria-hidden="true" />
+            <span>Stingray v0.1 · In Progress</span>
           </div>
 
-          {/* Right Column — Double-Bordered Framed Emblem Showcase */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-[460px] lg:col-span-5 lg:max-w-none"
-          >
-            {/* Floating Top-Right Pill Card */}
-            <div className="absolute -top-5 right-2 z-20 inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2.5 shadow-lift sm:right-6">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-primary">
-                <Cpu className="h-4 w-4" />
-              </span>
-              <div className="leading-tight">
-                <p className="text-[11px] font-bold text-foreground">Post-LLM &amp; RLVR</p>
-                <p className="text-[10px] text-muted-foreground">Active directions</p>
-              </div>
-            </div>
+          <h1 className="mx-auto mt-6 max-w-[19ch] text-[clamp(2.65rem,5.4vw,4.75rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-foreground">
+            The future of AI should belong to{" "}
+            <span className="italic font-normal text-primary">more than a few places.</span>
+          </h1>
 
-            {/* Outer Gradient Frame */}
-            <div className="rounded-[2.25rem] border border-gold/35 bg-gradient-to-br from-card via-muted to-accent/55 p-3 shadow-lift">
-              {/* Inner Showcase Card */}
-              <div className="relative flex aspect-[4/4.3] flex-col items-center justify-between rounded-[1.75rem] border border-primary/12 bg-card p-8 text-center sm:p-10">
-                {/* Corner Gold Diamond Pins */}
-                <span className="absolute top-4 left-4 h-1.5 w-1.5 rotate-45 bg-gold/70" aria-hidden="true" />
-                <span className="absolute top-4 right-4 h-1.5 w-1.5 rotate-45 bg-gold/70" aria-hidden="true" />
-                <span className="absolute bottom-4 left-4 h-1.5 w-1.5 rotate-45 bg-gold/70" aria-hidden="true" />
-                <span className="absolute bottom-4 right-4 h-1.5 w-1.5 rotate-45 bg-gold/70" aria-hidden="true" />
+          <p className="mx-auto mt-6 max-w-[48ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Nilavu is an independent AI research lab in India, building frontier intelligence
+            from first principles—100% owned, zero debt, and grounded in audited open data.
+          </p>
 
-                <p className="text-[10.5px] font-semibold tracking-[0.22em] text-gold-ink uppercase">
-                  2026 · Independent Lab · India
-                </p>
-
-                <div className="flex flex-col items-center">
-                  <div className="flex h-28 w-28 items-center justify-center rounded-full border border-border bg-background shadow-soft sm:h-32 sm:w-32">
-                    <NilavuMark className="h-18 w-18 sm:h-20 sm:w-20" tone="dark" />
-                  </div>
-                  <p className="mt-6 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.02em] text-foreground">
-                    Stingray v0.1
-                  </p>
-                  <p className="mt-1.5 text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase">
-                    Work underway · In progress
-                  </p>
-                </div>
-
-                <div className="w-full">
-                  <div className="diamond-rule mb-3 text-foreground">
-                    <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
-                  </div>
-                  <p className="text-[10.5px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-                    Built From Scratch · Audited Data
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Bottom-Left Pill Card */}
-            <div className="absolute -bottom-5 left-2 z-20 inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2.5 shadow-lift sm:left-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <NilavuMark className="h-5 w-5" tone="light" />
-              </span>
-              <div className="leading-tight">
-                <p className="font-[family-name:var(--font-display)] text-sm font-semibold text-foreground tabular-nums">
-                  100% Owned
-                </p>
-                <p className="text-[9.5px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-                  Zero Debt · India
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <RouteLink
+              to="/research"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:bg-primary-deep hover:shadow-lift"
+            >
+              <span>Read the research</span>
+              <ArrowRight className="h-4 w-4" />
+            </RouteLink>
+            <RouteLink
+              to="/data"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary"
+            >
+              <span>Inspect data ledger</span>
+            </RouteLink>
+          </div>
+        </motion.div>
       </section>
 
       {/* =====================================================================

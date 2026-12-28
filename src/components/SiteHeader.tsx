@@ -49,26 +49,6 @@ export function SiteHeader({ route }: SiteHeaderProps) {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
-        {/* Top Utility Strip (collapses cleanly on scroll) */}
-        <div
-          className={`overflow-hidden border-b border-gold/20 bg-primary-deep text-primary-foreground/85 transition-all duration-300 ${
-            scrolled ? "max-h-0 border-b-0 opacity-0" : "max-h-10 opacity-100"
-          }`}
-        >
-          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-5 text-[11px] font-medium tracking-[0.04em] sm:px-8">
-            <span className="truncate">
-              Est. December 2026 <span className="mx-1.5 text-gold">·</span> Independent AI Research Lab · India
-            </span>
-            <RouteLink
-              to="/roadmap"
-              className="hidden shrink-0 items-center gap-1 text-gold transition-colors hover:text-gold-soft sm:inline-flex"
-            >
-              <span>Stingray v0.1 in progress</span>
-              <ArrowUpRight className="h-3 w-3" />
-            </RouteLink>
-          </div>
-        </div>
-
         {/* Primary Navbar */}
         <div
           className={`relative h-[4.5rem] border-b transition-colors duration-300 ${

@@ -24,7 +24,7 @@ export function PageHero({
   stats,
 }: PageHeroProps) {
   return (
-    <section className="gradient-ink grain-veil overflow-hidden pt-[148px] pb-16 text-primary-foreground sm:pt-[164px] sm:pb-20">
+    <section className="gradient-ink grain-veil overflow-hidden pt-[116px] pb-16 text-primary-foreground sm:pt-[132px] sm:pb-20">
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-xs text-primary-foreground/65">
