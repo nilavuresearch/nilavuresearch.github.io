@@ -671,6 +671,15 @@ export function HomePage() {
                   <span>Hugging Face</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
+                <a
+                  href="https://x.com/nilavuresearch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/8 px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-white/15"
+                >
+                  <span>X</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
             </div>
           </div>
