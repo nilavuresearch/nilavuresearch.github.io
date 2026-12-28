@@ -159,13 +159,22 @@ export function HomePage() {
           1. HERO — Cream Paper Grid, Centered Manifesto Layout
           ===================================================================== */}
       <section className="paper-grid relative flex min-h-[min(calc(100svh-3.5rem),760px)] items-center overflow-hidden bg-background pt-[108px] pb-16 sm:pt-[118px] sm:pb-20">
-        {/* Subtle ambient warm glows — pure radial-gradient (zero GPU blur cost) */}
+        {/* Subtle ambient warm glows on outer edges — pure radial-gradient (zero GPU blur cost) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle 340px at 8% 12%, rgba(239, 237, 230, 0.9), transparent 70%), radial-gradient(circle 360px at 94% 28%, rgba(247, 234, 207, 0.55), transparent 70%)",
+              "radial-gradient(circle 340px at 8% 12%, rgba(239, 237, 230, 0.85), transparent 70%), radial-gradient(circle 360px at 94% 28%, rgba(247, 234, 207, 0.5), transparent 70%)",
+          }}
+        />
+
+        {/* Solid cream triangular clearing directly behind hero text — zero grid lines show through */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-background"
+          style={{
+            clipPath: "polygon(50% -42%, -28% 102%, 128% 102%)",
           }}
         />
 
