@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { RouteLink } from "../lib/router.tsx";
+import { PageHero } from "../components/PageHero.tsx";
 
 const PHASES = [
   {
@@ -71,26 +72,26 @@ export function RoadmapPage() {
 
   return (
     <>
-      <section className="bg-obsidian pt-[132px] pb-20 text-moon-silver sm:pt-[152px] sm:pb-24">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <p className="font-mono text-[11px] tracking-[0.12em] text-gold uppercase">
-            Roadmap · Two-Year Horizon
-          </p>
-          <h1 className="font-editorial mt-5 max-w-[18ch] text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-[#f5f3ee]">
-            Two years of work, <span className="text-moon-silver">built in quiet phases.</span>
-          </h1>
-          <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.68] text-ash">
-            Stingray v0.1 is the only publicly named work in progress. Unreleased research and
-            future models stay confidential until results are ready to verify.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        breadcrumb="Roadmap"
+        eyebrow="Roadmap · Two-Year Horizon"
+        titlePrefix="Two years of work,"
+        titleAccent="built in quiet phases."
+        description="Stingray v0.1 is the only publicly named work in progress. Unreleased research and future models stay confidential until results are ready to verify."
+        stats={[
+          { value: "4", label: "Phases" },
+          { value: "24m", label: "Working horizon" },
+          { value: "v0.1", label: "Active milestone" },
+          { value: "Open", label: "Final artifacts" },
+        ]}
+      />
 
-      <section className="bg-ivory py-20 text-ink sm:py-28">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          {/* Interactive Horizontal Timeline Scrubber */}
-          <div className="mb-12">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section className="bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          {/* Interactive Pill Tab Switcher */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="eyebrow-dash text-gold-ink">Select a Phase</p>
+            <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-secondary p-1.5">
               {PHASES.map((p) => {
                 const isSel = p.id === selected;
                 return (
@@ -99,90 +100,88 @@ export function RoadmapPage() {
                     type="button"
                     onClick={() => setSelected(p.id)}
                     aria-pressed={isSel}
-                    className={`cursor-pointer border-t-2 pt-4 pb-2 text-left transition-colors ${
+                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                       isSel
-                        ? "border-ink text-ink"
-                        : "border-ivory-rule text-ink-soft hover:border-ink/45"
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.08em]">
-                        {p.label}
-                      </span>
-                      {p.active && <span className="h-2 w-2 rounded-full bg-gold-ink" aria-hidden="true" />}
-                    </div>
-                    <p className="mt-1 font-mono text-[11px] text-ink-soft tabular-nums">
-                      {p.window}
-                    </p>
+                    {p.label} · {p.window}
                   </button>
                 );
               })}
             </div>
-
-            <div className="mt-4">
-              <input
-                type="range"
-                min={0}
-                max={3}
-                step={1}
-                value={selected}
-                onChange={(e) => setSelected(Number(e.target.value))}
-                aria-label="Scrub through the two-year roadmap phases"
-                className="w-full cursor-pointer accent-[#0d1117]"
-              />
-            </div>
           </div>
 
-          {/* Focused Phase Detail */}
-          <div className="grid gap-10 border-t border-ivory-rule pt-10 lg:grid-cols-12">
+          {/* Scrubber */}
+          <div className="mb-10 rounded-2xl border border-border bg-card px-6 py-4 shadow-soft">
+            <input
+              type="range"
+              min={0}
+              max={3}
+              step={1}
+              value={selected}
+              onChange={(e) => setSelected(Number(e.target.value))}
+              aria-label="Scrub through the two-year roadmap phases"
+              className="w-full cursor-pointer accent-[#0d0d0d]"
+            />
+          </div>
+
+          {/* Phase Detail Card */}
+          <div className="grid gap-8 rounded-[2.25rem] border border-border bg-card p-8 shadow-soft sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-[11px] tracking-[0.1em] text-gold-ink uppercase">
+                <span className="rounded-full bg-accent px-3.5 py-1 text-[11px] font-semibold text-foreground">
                   {phase.label} · {phase.window}
                 </span>
                 <span
-                  className={`font-mono text-[10.5px] uppercase tracking-[0.08em] ${
-                    phase.active ? "text-ink font-medium" : "text-ink-soft"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold ${
+                    phase.active
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border text-muted-foreground"
                   }`}
                 >
-                  — {phase.status}
+                  {phase.active && <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />}
+                  {phase.status}
                 </span>
               </div>
-              <h2 className="font-editorial mt-4 text-[clamp(2.1rem,4vw,3.4rem)] leading-[1.08] text-ink">
+
+              <h2 className="mt-5 text-3xl font-semibold text-foreground sm:text-4xl lg:text-5xl">
                 {phase.title}
               </h2>
-              <p className="mt-5 max-w-[58ch] text-[16.5px] leading-[1.7] text-ink-soft">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {phase.summary}
               </p>
             </div>
 
-            <div className="lg:col-span-5">
-              <p className="font-mono text-[10.5px] tracking-[0.1em] text-gold-ink uppercase">
+            <div className="rounded-3xl border border-border bg-background p-6 lg:col-span-5">
+              <p className="text-[10.5px] font-semibold tracking-[0.16em] text-gold-ink uppercase">
                 Focus Areas
               </p>
-              <ul className="mt-4 divide-y divide-ivory-rule border-t border-b border-ivory-rule">
+              <ul className="mt-4 space-y-3">
                 {phase.deliverables.map((d) => (
-                  <li key={d} className="py-3.5 text-sm leading-[1.55] text-ink">
-                    {d}
+                  <li key={d} className="flex items-start gap-2.5 text-sm font-medium text-foreground">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-ink" aria-hidden="true" />
+                    <span>{d}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 font-mono text-[11px] leading-[1.6] text-ink-soft">
+              <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
                 Working editorial horizon—not a promise of public launch dates.
               </p>
             </div>
           </div>
 
-          <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-ivory-rule pt-8">
-            <p className="text-sm text-ink-soft">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-border bg-card px-7 py-5 shadow-soft">
+            <p className="text-sm text-muted-foreground">
               Want to understand how Nilavu stays independent?
             </p>
             <RouteLink
               to="/principles"
-              className="link-underline text-sm font-medium text-ink hover:text-gold-ink"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-deep"
             >
               <span>Read our principles</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </RouteLink>
           </div>
         </div>

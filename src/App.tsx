@@ -29,13 +29,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-obsidian text-moon-silver">
-        {/* Subtle organic film grain overlay */}
-        <div className="film-grain pointer-events-none fixed inset-0 z-[60]" aria-hidden="true" />
-
+      <div className="relative min-h-screen bg-background text-foreground">
         <a
           href="#main-content"
-          className="sr-only rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-obsidian focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+          className="sr-only rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-primary-deep focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
         >
           Skip to main content
         </a>

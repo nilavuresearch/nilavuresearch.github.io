@@ -1,116 +1,144 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe, MapPin, ShieldCheck } from "lucide-react";
 import { RouteLink } from "../lib/router.tsx";
 import { NilavuMark } from "./NilavuMark.tsx";
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t border-moon-silver/12 bg-obsidian text-ash">
-      <div className="mx-auto max-w-[1320px] px-5 pt-16 pb-10 sm:px-8 lg:px-12 lg:pt-20">
+    <footer className="gradient-ink grain-veil overflow-hidden text-primary-foreground">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-20 pb-10 sm:px-8">
         <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <RouteLink to="/" className="inline-flex items-center gap-2.5 text-[#f5f3ee]">
-              <NilavuMark className="h-7 w-7" />
-              <span className="font-sans text-[0.95rem] font-semibold tracking-[0.14em]">
-                NILAVU
-              </span>
+          {/* Column 1: Brand / Crest + Motto Badge */}
+          <div className="md:col-span-4">
+            <RouteLink to="/" className="inline-flex items-center gap-3 text-primary-foreground">
+              <NilavuMark className="h-10 w-10" tone="light" />
+              <div className="flex flex-col leading-none">
+                <span className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.01em]">
+                  Nilavu
+                </span>
+                <span className="mt-1 text-[9.5px] font-semibold tracking-[0.18em] text-primary-foreground/60 uppercase">
+                  Independent AI Lab · India
+                </span>
+              </div>
             </RouteLink>
-            <p className="mt-4 max-w-[38ch] text-sm leading-[1.68] text-ash">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-primary-foreground/70">
               An independent AI research lab in India, building frontier intelligence from first
-              principles.
+              principles and audited open data.
             </p>
-            <p className="mt-5 font-mono text-[11px] tracking-[0.08em] text-gold uppercase">
-              Est. December 2026 · India
-            </p>
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-white/5 px-4 py-1.5 text-[10.5px] font-semibold tracking-[0.16em] text-gold uppercase">
+              <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
+              <span>100% Owned · Zero Debt</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:col-span-7 md:justify-items-end">
-            <div>
-              <p className="font-mono text-[10.5px] tracking-[0.12em] text-moon-silver/50 uppercase">
-                Explore
-              </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <RouteLink to="/" className="transition-colors hover:text-[#f5f3ee]">
-                    Home
-                  </RouteLink>
-                </li>
-                <li>
-                  <RouteLink to="/research" className="transition-colors hover:text-[#f5f3ee]">
-                    Research
-                  </RouteLink>
-                </li>
-                <li>
-                  <RouteLink to="/data" className="transition-colors hover:text-[#f5f3ee]">
-                    Open Data
-                  </RouteLink>
-                </li>
-                <li>
-                  <RouteLink to="/roadmap" className="transition-colors hover:text-[#f5f3ee]">
-                    Roadmap
-                  </RouteLink>
-                </li>
-                <li>
-                  <RouteLink to="/principles" className="transition-colors hover:text-[#f5f3ee]">
-                    Principles
-                  </RouteLink>
-                </li>
-              </ul>
-            </div>
+          {/* Column 2: Explore */}
+          <div className="md:col-span-2">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
+              Explore
+            </p>
+            <ul className="mt-5 space-y-3 text-sm text-primary-foreground/75">
+              <li>
+                <RouteLink to="/" className="transition-colors hover:text-primary-foreground">
+                  Home
+                </RouteLink>
+              </li>
+              <li>
+                <RouteLink to="/research" className="transition-colors hover:text-primary-foreground">
+                  Research
+                </RouteLink>
+              </li>
+              <li>
+                <RouteLink to="/data" className="transition-colors hover:text-primary-foreground">
+                  Open Data
+                </RouteLink>
+              </li>
+              <li>
+                <RouteLink to="/roadmap" className="transition-colors hover:text-primary-foreground">
+                  Roadmap
+                </RouteLink>
+              </li>
+              <li>
+                <RouteLink to="/principles" className="transition-colors hover:text-primary-foreground">
+                  Principles
+                </RouteLink>
+              </li>
+            </ul>
+          </div>
 
-            <div>
-              <p className="font-mono text-[10.5px] tracking-[0.12em] text-moon-silver/50 uppercase">
-                Official Channels
-              </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <a
-                    href="https://github.com/nilavuresearch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[#f5f3ee]"
-                  >
-                    GitHub <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://huggingface.co/nilavuresearch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[#f5f3ee]"
-                  >
-                    Hugging Face <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://x.com/nilavuresearch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition-colors hover:text-[#f5f3ee]"
-                  >
-                    X <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-              </ul>
-            </div>
+          {/* Column 3: At a glance */}
+          <div className="md:col-span-3">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
+              At a glance
+            </p>
+            <ul className="mt-5 space-y-3 text-sm text-primary-foreground/75">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span>Rooted in India · Global standard</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span>Audited open &amp; public-domain data</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span>Stingray v0.1 currently in progress</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Official Channels */}
+          <div className="md:col-span-3">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
+              Official Channels
+            </p>
+            <ul className="mt-5 space-y-3 text-sm text-primary-foreground/75">
+              <li>
+                <a
+                  href="https://github.com/nilavuresearch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                >
+                  <span>github.com/nilavuresearch</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-gold/80" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://huggingface.co/nilavuresearch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                >
+                  <span>huggingface.co/nilavuresearch</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-gold/80" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://x.com/nilavuresearch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+                >
+                  <span>x.com/nilavuresearch</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-gold/80" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-2 border-t border-moon-silver/10 pt-6 font-mono text-[11px] text-moon-silver/45 sm:flex-row sm:items-center">
-          <p>© 2026 Nilavu</p>
-          <p>100% Owned · Zero Debt · Built from Scratch</p>
+        {/* Hairline Divider with Centered Gold Diamond */}
+        <div className="diamond-rule mt-16 mb-7 text-primary-foreground">
+          <span className="h-2 w-2 rotate-45 bg-gold" aria-hidden="true" />
         </div>
-      </div>
 
-      {/* Monumental quiet watermark echoing frontier-lab editorial craft */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none overflow-hidden px-2 pt-2 leading-[0.76]"
-      >
-        <p className="font-editorial text-center text-[clamp(5rem,23vw,18rem)] tracking-[0.06em] text-moon-silver/[0.035]">
-          NILAVU
-        </p>
+        <div className="flex flex-col items-start justify-between gap-2 text-xs text-primary-foreground/55 sm:flex-row sm:items-center">
+          <p>© 2026 Nilavu. All rights reserved.</p>
+          <p className="font-medium tracking-[0.06em] uppercase">
+            Est. December 2026 · Built from scratch
+          </p>
+        </div>
       </div>
     </footer>
   );

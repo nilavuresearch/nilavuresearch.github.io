@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Play, RotateCcw } from "lucide-react";
 import { RouteLink } from "../lib/router.tsx";
+import { PageHero } from "../components/PageHero.tsx";
 
 type TrackId = "ncm" | "lcm" | "jepa" | "rlvr";
 
@@ -151,250 +152,269 @@ export function ResearchPage() {
 
   return (
     <>
-      {/* Dark Opening Header */}
-      <section className="bg-obsidian pt-[132px] pb-20 text-moon-silver sm:pt-[152px] sm:pb-24">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <p className="font-mono text-[11px] tracking-[0.12em] text-gold uppercase">
-            Research · Post-LLM &amp; Verifiable Reasoning
-          </p>
-          <h1 className="font-editorial mt-5 max-w-[18ch] text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-[#f5f3ee]">
-            Moving past surface <span className="text-moon-silver">next-token guessing.</span>
-          </h1>
-          <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.68] text-ash">
-            This page documents the technical research directions pursued at Nilavu. We separate
-            architectural hypotheses from demonstrated results—no invented benchmarks.
-          </p>
+      <PageHero
+        breadcrumb="Research"
+        eyebrow="Research · Post-LLM & Verifiable Reasoning"
+        titlePrefix="Moving past surface"
+        titleAccent="next-token guessing."
+        description="Technical research directions pursued at Nilavu. We separate architectural hypotheses from demonstrated results—no invented benchmarks."
+        stats={[
+          { value: "4", label: "Research tracks" },
+          { value: "2", label: "Core pillars" },
+          { value: "0", label: "Inflated claims" },
+          { value: "v0.1", label: "Stingray active" },
+        ]}
+      />
+
+      {/* Interactive Token vs Concept Intuition Demo */}
+      <section className="bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="rounded-[2.25rem] border border-border bg-card p-7 shadow-soft sm:p-10">
+            <div className="flex flex-col justify-between gap-6 border-b border-border pb-7 md:flex-row md:items-end">
+              <div>
+                <p className="eyebrow-dash text-gold-ink">Intuition · Conceptual Contrast</p>
+                <h2 className="mt-2.5 text-3xl font-semibold text-foreground sm:text-4xl">
+                  Words one-by-one vs. ideas in parallel.
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                {DEMO_SAMPLES.map((s, idx) => (
+                  <button
+                    key={s.label}
+                    type="button"
+                    onClick={() => {
+                      setSampleIdx(idx);
+                      setPlaying(false);
+                      setTokenStep(0);
+                      setConceptPhase(0);
+                    }}
+                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                      sampleIdx === idx
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={startDemo}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-gold px-5 py-2 text-xs font-semibold text-primary-deep transition-colors hover:bg-gold-soft"
+                >
+                  {tokenStep > 0 ? <RotateCcw className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  <span>{tokenStep > 0 ? "Replay" : "Compare"}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <div className="rounded-3xl border border-border bg-background p-6">
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                  Sequential Token-by-Token
+                </p>
+                <div className="mt-4 min-h-[84px] font-[family-name:var(--font-mono)] text-sm leading-[1.9] text-foreground">
+                  {tokenStep === 0 ? (
+                    <span className="text-muted-foreground">
+                      Press &ldquo;Compare&rdquo; to step through sequential output.
+                    </span>
+                  ) : (
+                    sample.tokens.slice(0, tokenStep).map((tok, i) => (
+                      <span
+                        key={i}
+                        className={tok.trim() ? "mr-0.5 inline-block rounded bg-secondary px-1.5 py-0.5" : ""}
+                      >
+                        {tok}
+                      </span>
+                    ))
+                  )}
+                </div>
+                <p className="mt-4 font-[family-name:var(--font-mono)] text-[11px] text-muted-foreground tabular-nums">
+                  Steps taken: {tokenStep} / {sample.tokens.length}
+                </p>
+              </div>
+
+              <div className="rounded-3xl border border-border bg-muted/70 p-6">
+                <p className="text-[11px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
+                  Conceptual Direction (Coarse → Fine)
+                </p>
+                <div className="mt-4 flex min-h-[84px] flex-wrap content-start gap-2.5">
+                  {conceptPhase === 0 ? (
+                    <span className="text-sm text-muted-foreground">
+                      Sketches coordinated idea units before realizing surface text.
+                    </span>
+                  ) : (
+                    sample.concepts.map((c, idx) => (
+                      <span
+                        key={c}
+                        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 ${
+                          conceptPhase >= 2
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-card text-foreground"
+                        }`}
+                      >
+                        <span className="font-[family-name:var(--font-mono)] text-[10px] opacity-65">
+                          C{idx + 1}
+                        </span>
+                        {c}
+                      </span>
+                    ))
+                  )}
+                </div>
+                <p className="mt-4 font-[family-name:var(--font-mono)] text-[11px] text-gold-ink tabular-nums">
+                  Illustrative passes: {conceptPhase === 0 ? "0" : conceptPhase} / 2 · Non-empirical demo
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Ivory Interactive Token vs Concept Intuition Demo */}
-      <section className="bg-ivory py-20 text-ink sm:py-24">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-6 border-b border-ivory-rule pb-8 md:flex-row md:items-end">
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.12em] text-gold-ink uppercase">
-                Intuition · Conceptual Contrast
-              </p>
-              <h2 className="font-editorial mt-2 text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.1] text-ink">
-                Words one-by-one vs. ideas in parallel.
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              {DEMO_SAMPLES.map((s, idx) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  onClick={() => {
-                    setSampleIdx(idx);
-                    setPlaying(false);
-                    setTokenStep(0);
-                    setConceptPhase(0);
-                  }}
-                  className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-[11px] transition-colors ${
-                    sampleIdx === idx
-                      ? "bg-ink text-ivory"
-                      : "border border-ivory-rule text-ink-soft hover:border-ink/40"
-                  }`}
-                >
-                  {s.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={startDemo}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-gold-ink px-4 py-1.5 font-mono text-[11px] font-medium text-ivory transition-opacity hover:opacity-90"
-              >
-                {tokenStep > 0 ? <RotateCcw className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-                <span>{tokenStep > 0 ? "Replay" : "Compare"}</span>
-              </button>
+      {/* Pill-Tab Switcher for 4 Research Tracks */}
+      <section className="border-t border-border bg-muted/55 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+            <h2 className="text-3xl font-semibold text-foreground">Explore each track.</h2>
+            <div
+              className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-secondary p-1.5"
+              role="tablist"
+              aria-label="Research topics"
+            >
+              {TRACKS.map((t) => {
+                const selected = t.id === activeId;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveId(t.id)}
+                    className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all ${
+                      selected
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {t.code}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            {/* Sequential tokens */}
-            <div className="border-b border-ivory-rule pb-6 md:border-r md:border-b-0 md:pr-8">
-              <p className="font-mono text-[11px] tracking-[0.08em] text-ink-soft uppercase">
-                Sequential Token-by-Token
-              </p>
-              <div className="mt-5 min-h-[76px] font-mono text-sm leading-[1.9] text-ink">
-                {tokenStep === 0 ? (
-                  <span className="text-ink-soft">Press &ldquo;Compare&rdquo; to step through sequential output.</span>
-                ) : (
-                  sample.tokens.slice(0, tokenStep).map((tok, i) => (
-                    <span
-                      key={i}
-                      className={tok.trim() ? "mr-0.5 inline-block border-b border-ink/25 bg-ivory-soft px-1" : ""}
-                    >
-                      {tok}
-                    </span>
-                  ))
-                )}
-              </div>
-              <p className="mt-4 font-mono text-[11px] text-ink-soft tabular-nums">
-                Steps taken: {tokenStep} / {sample.tokens.length}
-              </p>
-            </div>
-
-            {/* Parallel concepts */}
-            <div className="pb-6">
-              <p className="font-mono text-[11px] tracking-[0.08em] text-gold-ink uppercase">
-                Conceptual Direction (Coarse → Fine)
-              </p>
-              <div className="mt-5 flex min-h-[76px] flex-wrap content-start gap-2.5">
-                {conceptPhase === 0 ? (
-                  <span className="font-mono text-sm text-ink-soft">
-                    Sketches coordinated idea units before realizing surface text.
-                  </span>
-                ) : (
-                  sample.concepts.map((c, idx) => (
-                    <span
-                      key={c}
-                      className={`inline-flex items-center gap-2 border px-3.5 py-2 text-sm font-medium transition-all duration-300 ${
-                        conceptPhase >= 2
-                          ? "border-ink bg-ink text-ivory"
-                          : "border-ink/30 bg-ivory-soft text-ink"
-                      }`}
-                    >
-                      <span className="font-mono text-[10px] opacity-65">C{idx + 1}</span>
-                      {c}
-                    </span>
-                  ))
-                )}
-              </div>
-              <p className="mt-4 font-mono text-[11px] text-gold-ink tabular-nums">
-                Illustrative concept passes: {conceptPhase === 0 ? "0" : conceptPhase} / 2 · Non-empirical demo
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Dark Interactive Research Lenses */}
-      <section className="bg-graphite py-20 text-moon-silver sm:py-28">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap gap-3 border-b border-moon-silver/14 pb-6" role="tablist" aria-label="Research topics">
-            {TRACKS.map((t) => {
-              const selected = t.id === activeId;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveId(t.id)}
-                  className={`cursor-pointer border px-4 py-2 font-mono text-xs tracking-[0.06em] transition-colors ${
-                    selected
-                      ? "border-gold bg-gold text-obsidian font-medium"
-                      : "border-moon-silver/20 text-ash hover:border-moon-silver/45 hover:text-[#f5f3ee]"
-                  }`}
-                >
-                  {t.code}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-12 grid gap-12 lg:grid-cols-12">
-            {/* Structured Research Note */}
-            <div className="lg:col-span-5">
-              <p className="font-mono text-[10.5px] tracking-[0.12em] text-gold uppercase">
+          <div className="grid gap-8 lg:grid-cols-12">
+            {/* Left Note Card */}
+            <div className="rounded-[2rem] border border-border bg-card p-8 shadow-soft lg:col-span-5">
+              <span className="inline-flex rounded-full bg-accent px-3.5 py-1 text-[11px] font-semibold text-foreground">
                 {track.category}
-              </p>
-              <h2 className="font-editorial mt-3 text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] text-[#f5f3ee]">
+              </span>
+              <h3 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold text-foreground">
                 {track.name}
-              </h2>
+              </h3>
 
-              <dl className="mt-8 space-y-6 border-t border-moon-silver/12 pt-6">
+              <dl className="mt-7 space-y-5 border-t border-border pt-6">
                 <div>
-                  <dt className="font-mono text-[10.5px] tracking-[0.1em] text-moon-silver/50 uppercase">
+                  <dt className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
                     The Question
                   </dt>
-                  <dd className="mt-1.5 text-[15.5px] leading-[1.65] text-[#f5f3ee]">
+                  <dd className="mt-1.5 text-[15px] leading-relaxed font-medium text-foreground">
                     {track.question}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10.5px] tracking-[0.1em] text-moon-silver/50 uppercase">
+                  <dt className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
                     Current Direction
                   </dt>
-                  <dd className="mt-1.5 text-[15px] leading-[1.68] text-ash">{track.direction}</dd>
+                  <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {track.direction}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10.5px] tracking-[0.1em] text-moon-silver/50 uppercase">
+                  <dt className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
                     Status
                   </dt>
-                  <dd className="mt-1.5 font-mono text-xs text-gold">{track.status}</dd>
+                  <dd className="mt-1.5 text-xs font-semibold text-foreground">{track.status}</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10.5px] tracking-[0.1em] text-moon-silver/50 uppercase">
+                  <dt className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
                     Limitations &amp; Honesty Note
                   </dt>
-                  <dd className="mt-1.5 text-sm leading-[1.6] text-moon-silver/65">
+                  <dd className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                     {track.limitation}
                   </dd>
                 </div>
               </dl>
             </div>
 
-            {/* Interactive Annotated Diagram */}
-            <div className="lg:col-span-7">
-              <div className="border border-moon-silver/15 bg-obsidian/70 p-6 sm:p-8">
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[10.5px] tracking-[0.1em] text-moon-silver/60 uppercase">
-                    Interactive Flow · Click Any Stage
-                  </span>
-                  <span className="font-mono text-[10px] tracking-[0.08em] text-gold uppercase">
-                    Conceptual Only
-                  </span>
-                </div>
+            {/* Right Interactive Flow Card */}
+            <div className="flex flex-col justify-between gap-6 lg:col-span-7">
+              <div className="gradient-ink grain-veil overflow-hidden rounded-[2rem] p-7 text-primary-foreground shadow-lift sm:p-8">
+                <div className="relative z-10">
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold tracking-[0.16em] text-primary-foreground/65 uppercase">
+                      Interactive Flow · Click Any Stage
+                    </span>
+                    <span className="rounded-full border border-gold/35 bg-white/5 px-3 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-gold uppercase">
+                      Conceptual Only
+                    </span>
+                  </div>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {track.nodes.map((node, idx) => {
-                    const isSel = node.id === selectedNode.id;
-                    return (
-                      <button
-                        key={node.id}
-                        type="button"
-                        onClick={() => setSelectedNodeId(node.id)}
-                        className={`flex cursor-pointer flex-col items-start border p-4 text-left transition-colors ${
-                          isSel
-                            ? "border-gold bg-gold/10 text-[#f5f3ee]"
-                            : "border-moon-silver/14 bg-graphite/60 text-ash hover:border-moon-silver/35"
-                        }`}
-                      >
-                        <span className="font-mono text-[10px] text-gold">0{idx + 1}</span>
-                        <span className="mt-2 font-sans text-sm font-semibold text-[#f5f3ee]">
-                          {node.label}
-                        </span>
-                        <span className="mt-1 font-mono text-[10.5px] text-moon-silver/60">
-                          {node.sub}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {track.nodes.map((node, idx) => {
+                      const isSel = node.id === selectedNode.id;
+                      return (
+                        <button
+                          key={node.id}
+                          type="button"
+                          onClick={() => setSelectedNodeId(node.id)}
+                          className={`flex cursor-pointer flex-col items-start rounded-2xl border p-4 text-left transition-all ${
+                            isSel
+                              ? "border-gold bg-gold text-primary-deep shadow-md"
+                              : "border-white/14 bg-white/[0.06] text-primary-foreground hover:border-white/30"
+                          }`}
+                        >
+                          <span
+                            className={`font-[family-name:var(--font-mono)] text-[10px] font-semibold ${
+                              isSel ? "text-primary-deep/75" : "text-gold"
+                            }`}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span className="mt-2 text-sm font-semibold">{node.label}</span>
+                          <span
+                            className={`mt-1 font-[family-name:var(--font-mono)] text-[10.5px] ${
+                              isSel ? "text-primary-deep/80" : "text-primary-foreground/60"
+                            }`}
+                          >
+                            {node.sub}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                <div className="mt-6 border-t border-moon-silver/12 pt-5">
-                  <p className="font-mono text-[10.5px] tracking-[0.08em] text-gold uppercase">
-                    Stage Detail — {selectedNode.label}
-                  </p>
-                  <p className="mt-2 text-sm leading-[1.68] text-moon-silver/90">
-                    {selectedNode.role}
-                  </p>
+                  <div className="mt-6 rounded-2xl border border-white/12 bg-white/[0.05] p-5">
+                    <p className="text-[10.5px] font-semibold tracking-[0.14em] text-gold uppercase">
+                      Stage Detail — {selectedNode.label}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85">
+                      {selectedNode.role}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-moon-silver/12 pt-6">
-                <p className="text-sm text-ash">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-border bg-card px-7 py-5 shadow-soft">
+                <p className="text-sm text-muted-foreground">
                   Next: inspect how every training dataset is audited and credited.
                 </p>
                 <RouteLink
                   to="/data"
-                  className="link-underline text-sm font-medium text-[#f5f3ee] hover:text-gold"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-deep"
                 >
                   <span>Open Data Ledger</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </RouteLink>
               </div>
             </div>

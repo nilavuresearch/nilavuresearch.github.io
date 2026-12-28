@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { RouteLink } from "../lib/router.tsx";
+import { PageHero } from "../components/PageHero.tsx";
 
 type DataCategory = "all" | "public_domain" | "open_license" | "sovereign";
 
@@ -79,38 +80,40 @@ export function DataPage() {
 
   return (
     <>
-      <section className="bg-obsidian pt-[132px] pb-20 text-moon-silver sm:pt-[152px] sm:pb-24">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <p className="font-mono text-[11px] tracking-[0.12em] text-gold uppercase">
-            Data · Provenance &amp; Permissions Ledger
-          </p>
-          <h1 className="font-editorial mt-5 max-w-[18ch] text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-[#f5f3ee]">
-            Only data we can <span className="text-moon-silver">account for.</span>
-          </h1>
-          <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.68] text-ash">
-            Zero pirated scrapes. Zero distillation from closed APIs. Every candidate corpus is
-            reviewed for provenance, licensing clarity, and proper attribution.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        breadcrumb="Open Data"
+        eyebrow="Data · Provenance & Permissions Ledger"
+        titlePrefix="Only data we can"
+        titleAccent="account for."
+        description="Zero pirated scrapes. Zero distillation from closed APIs. Every candidate corpus is reviewed for provenance, licensing clarity, and proper attribution."
+        stats={[
+          { value: "3", label: "Candidate corpora" },
+          { value: "0", label: "Pirated scrapes" },
+          { value: "100%", label: "Subset-tracked" },
+          { value: "Indic", label: "Sovereign scope" },
+        ]}
+      />
 
-      <section className="bg-ivory py-20 text-ink sm:py-28">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+      <section className="bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           {/* Distinction Callout */}
-          <div className="mb-12 border-l-2 border-gold-ink pl-5">
-            <p className="font-mono text-[11px] tracking-[0.08em] text-gold-ink uppercase">
+          <div className="mb-10 rounded-3xl border border-gold/35 bg-accent/55 p-6 sm:p-8">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-gold-ink uppercase">
               Provenance Standard
             </p>
-            <p className="mt-1.5 max-w-[68ch] text-[15.5px] leading-[1.65] text-ink-soft">
-              <strong className="font-semibold text-ink">Openly accessible</strong> is not the same
-              as <strong className="font-semibold text-ink">unrestricted public domain</strong>.
-              Nilavu tracks attribution and license obligations separately for every subset rather
-              than treating all open data as identical.
+            <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-foreground">
+              <strong>Openly accessible</strong> is not the same as{" "}
+              <strong>unrestricted public domain</strong>. Nilavu tracks attribution and license
+              obligations separately for every subset rather than treating all open data as identical.
             </p>
           </div>
 
-          {/* Filters */}
-          <div className="mb-8 flex flex-wrap gap-2.5" role="group" aria-label="Filter data sources">
+          {/* Filter Pills */}
+          <div
+            className="mb-8 inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-secondary p-1.5"
+            role="group"
+            aria-label="Filter data sources"
+          >
             {FILTERS.map((f) => {
               const active = filter === f.id;
               return (
@@ -118,10 +121,10 @@ export function DataPage() {
                   key={f.id}
                   type="button"
                   onClick={() => setFilter(f.id)}
-                  className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-[11px] tracking-[0.04em] transition-colors ${
+                  className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                     active
-                      ? "bg-ink text-ivory"
-                      : "border border-ivory-rule text-ink-soft hover:border-ink/40"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {f.label}
@@ -130,60 +133,73 @@ export function DataPage() {
             })}
           </div>
 
-          {/* Ledger Table / Accordion */}
-          <div className="divide-y divide-ivory-rule border-t border-b border-ivory-rule">
+          {/* Accordion Cards */}
+          <div className="space-y-4">
             {visible.map((source) => {
               const open = expandedId === source.id;
               return (
-                <article key={source.id}>
+                <article
+                  key={source.id}
+                  className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-colors"
+                >
                   <button
                     type="button"
                     aria-expanded={open}
                     onClick={() => setExpandedId(open ? "" : source.id)}
-                    className="grid w-full cursor-pointer gap-3 py-7 text-left transition-colors hover:bg-ivory-soft/50 sm:px-3 lg:grid-cols-12 lg:items-center"
+                    className="grid w-full cursor-pointer gap-3 p-6 text-left transition-colors hover:bg-muted/40 sm:p-7 lg:grid-cols-12 lg:items-center"
                   >
                     <div className="lg:col-span-4">
-                      <h2 className="font-editorial text-[1.8rem] leading-[1.15] text-ink">
+                      <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
                         {source.name}
                       </h2>
-                      <p className="mt-1 font-mono text-[11px] text-ink-soft">{source.steward}</p>
+                      <p className="mt-1 text-xs font-medium text-muted-foreground">
+                        {source.steward}
+                      </p>
                     </div>
-                    <p className="font-mono text-xs text-ink lg:col-span-3 tabular-nums">
+                    <p className="font-[family-name:var(--font-mono)] text-xs font-medium text-foreground lg:col-span-3 tabular-nums">
                       {source.scale}
                     </p>
-                    <p className="text-sm text-ink-soft lg:col-span-4">{source.reviewStatus}</p>
+                    <div className="lg:col-span-4">
+                      <span className="inline-flex rounded-full bg-secondary px-3.5 py-1 text-xs font-medium text-foreground">
+                        {source.reviewStatus}
+                      </span>
+                    </div>
                     <div className="flex lg:col-span-1 lg:justify-end">
-                      <ChevronDown
-                        className={`h-5 w-5 text-ink transition-transform duration-200 ${
-                          open ? "rotate-180" : ""
-                        }`}
-                      />
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground">
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            open ? "rotate-180" : ""
+                          }`}
+                        />
+                      </span>
                     </div>
                   </button>
 
                   {open && (
-                    <div className="grid gap-8 border-t border-ivory-rule/60 bg-ivory-soft/45 px-4 py-7 sm:px-6 lg:grid-cols-12">
+                    <div className="grid gap-8 border-t border-border bg-background/70 p-6 sm:p-8 lg:grid-cols-12">
                       <div className="lg:col-span-7">
-                        <p className="font-mono text-[10.5px] tracking-[0.08em] text-gold-ink uppercase">
+                        <p className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
                           Overview
                         </p>
-                        <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.68] text-ink">
+                        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground sm:text-[15px]">
                           {source.summary}
                         </p>
                       </div>
                       <div className="lg:col-span-5">
-                        <p className="font-mono text-[10.5px] tracking-[0.08em] text-gold-ink uppercase">
+                        <p className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
                           License &amp; Attribution
                         </p>
-                        <p className="mt-2 text-sm font-medium text-ink">{source.classification}</p>
-                        <p className="mt-2 text-sm leading-[1.62] text-ink-soft">
+                        <p className="mt-2 text-sm font-semibold text-foreground">
+                          {source.classification}
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                           {source.attributionNote}
                         </p>
                         <a
                           href={source.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-underline mt-4 text-sm font-medium text-ink hover:text-gold-ink"
+                          className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2 text-xs font-semibold text-foreground shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground"
                         >
                           <span>Authoritative source</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -196,25 +212,25 @@ export function DataPage() {
             })}
           </div>
 
-          {/* Attribution Pledge */}
-          <div className="mt-16 grid gap-6 border-t border-ivory-rule pt-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="font-mono text-[11px] tracking-[0.12em] text-gold-ink uppercase">
-                Attribution Pledge
-              </p>
-            </div>
-            <div className="lg:col-span-8">
-              <p className="font-editorial text-[clamp(1.5rem,2.7vw,2.2rem)] leading-[1.3] text-ink">
-                Every public model release from Nilavu will publish a clear Data Card crediting its
-                upstream open sources, licensing boundaries, and filtering notes.
-              </p>
-              <RouteLink
-                to="/roadmap"
-                className="link-underline mt-7 text-sm font-medium text-ink hover:text-gold-ink"
-              >
-                <span>See the two-year roadmap</span>
-                <ArrowRight className="h-4 w-4" />
-              </RouteLink>
+          {/* Attribution Pledge Banner */}
+          <div className="gradient-ink grain-veil mt-16 overflow-hidden rounded-[2rem] p-8 text-primary-foreground shadow-lift sm:p-10">
+            <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8">
+                <p className="eyebrow-dash text-gold">Attribution Pledge</p>
+                <p className="mt-3 font-[family-name:var(--font-display)] text-2xl leading-snug font-medium text-primary-foreground sm:text-3xl">
+                  Every public model release from Nilavu will publish a clear Data Card crediting
+                  its upstream open sources, licensing boundaries, and filtering notes.
+                </p>
+              </div>
+              <div className="lg:col-span-4 lg:text-right">
+                <RouteLink
+                  to="/roadmap"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-primary-deep transition-colors hover:bg-gold-soft"
+                >
+                  <span>Two-year roadmap</span>
+                  <ArrowRight className="h-4 w-4" />
+                </RouteLink>
+              </div>
             </div>
           </div>
         </div>
