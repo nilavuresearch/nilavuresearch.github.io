@@ -1,13 +1,22 @@
-import { useEffect } from "react";
-import { MotionConfig } from "motion/react";
+import { lazy, Suspense, useEffect } from "react";
 import { useRoute, type NilavuRoute } from "./lib/router.tsx";
 import { SiteHeader } from "./components/SiteHeader.tsx";
 import { SiteFooter } from "./components/SiteFooter.tsx";
 import { HomePage } from "./pages/HomePage.tsx";
-import { ResearchPage } from "./pages/ResearchPage.tsx";
-import { DataPage } from "./pages/DataPage.tsx";
-import { RoadmapPage } from "./pages/RoadmapPage.tsx";
-import { PrinciplesPage } from "./pages/PrinciplesPage.tsx";
+
+// Lazy-load secondary routes so initial load only downloads the landing page
+const ResearchPage = lazy(() =>
+  import("./pages/ResearchPage.tsx").then((m) => ({ default: m.ResearchPage }))
+);
+const DataPage = lazy(() =>
+  import("./pages/DataPage.tsx").then((m) => ({ default: m.DataPage }))
+);
+const RoadmapPage = lazy(() =>
+  import("./pages/RoadmapPage.tsx").then((m) => ({ default: m.RoadmapPage }))
+);
+const PrinciplesPage = lazy(() =>
+  import("./pages/PrinciplesPage.tsx").then((m) => ({ default: m.PrinciplesPage }))
+);
 
 const ROUTE_TITLES: Record<NilavuRoute, string> = {
   "/": "Nilavu — Independent AI Research Lab, India",
@@ -28,27 +37,27 @@ export default function App() {
   }, [route]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-background text-foreground">
-        <a
-          href="#main-content"
-          className="sr-only rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-primary-deep focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
-        >
-          Skip to main content
-        </a>
+    <div className="relative min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-primary-deep focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+      >
+        Skip to main content
+      </a>
 
-        <SiteHeader route={route} />
+      <SiteHeader route={route} />
 
-        <main id="main-content" className="relative z-10">
+      <main id="main-content" className="relative z-10">
+        <Suspense fallback={<div className="min-h-screen bg-background" aria-hidden="true" />}>
           {route === "/" && <HomePage />}
           {route === "/research" && <ResearchPage />}
           {route === "/data" && <DataPage />}
           {route === "/roadmap" && <RoadmapPage />}
           {route === "/principles" && <PrinciplesPage />}
-        </main>
+        </Suspense>
+      </main>
 
-        <SiteFooter />
-      </div>
-    </MotionConfig>
+      <SiteFooter />
+    </div>
   );
 }

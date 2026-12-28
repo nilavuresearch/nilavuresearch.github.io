@@ -102,9 +102,10 @@
   );
 }
 
-/* Subtle warm gold radial sheen + organic grain overlay */
+/* Subtle warm gold radial sheen — zero SVG filter or blend-mode overhead during scroll */
 .grain-veil {
   position: relative;
+  contain: layout style paint;
 }
 
 .grain-veil::before {
@@ -112,28 +113,42 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(207, 163, 78, 0.14), transparent 72%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, 180px 180px;
-  opacity: 0.9;
-  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(207, 163, 78, 0.14), transparent 72%),
+    radial-gradient(circle at 85% 90%, rgba(252, 250, 244, 0.04), transparent 55%);
 }
 
-/* Marquee animation */
-@keyframes nilavu-marquee {
+/* Lightweight GPU-composited hero entrance */
+@keyframes nilavu-hero-rise {
   from {
-    transform: translateX(0);
+    opacity: 0.01;
+    transform: translate3d(0, 12px, 0);
   }
   to {
-    transform: translateX(-50%);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-rise {
+  animation: nilavu-hero-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Marquee animation — isolated on compositor thread */
+@keyframes nilavu-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
   animation: nilavu-marquee 38s linear infinite;
 }
 
@@ -142,6 +157,7 @@
 }
 
 .marquee-mask {
+  contain: layout paint;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }

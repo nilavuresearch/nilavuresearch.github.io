@@ -51,7 +51,7 @@ export function PageHero({
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3.5 backdrop-blur-sm"
+                className="rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3.5"
               >
                 <p className="font-[family-name:var(--font-display)] text-2xl font-semibold text-primary-foreground tabular-nums">
                   {stat.value}

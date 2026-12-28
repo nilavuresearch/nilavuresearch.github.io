@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -187,22 +186,17 @@ export function HomePage() {
           1. HERO — Cream Paper Grid, Centered Manifesto Layout
           ===================================================================== */}
       <section className="paper-grid relative flex min-h-[min(calc(100svh-3.5rem),760px)] items-center overflow-hidden bg-background pt-[108px] pb-16 sm:pt-[118px] sm:pb-20">
-        {/* Subtle ambient warm glows matching site vibe */}
+        {/* Subtle ambient warm glows — pure radial-gradient (zero GPU blur cost) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-secondary/90 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-16 -right-24 h-[440px] w-[440px] rounded-full bg-accent/60 blur-3xl"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle 340px at 8% 12%, rgba(239, 237, 230, 0.9), transparent 70%), radial-gradient(circle 360px at 94% 28%, rgba(247, 234, 207, 0.55), transparent 70%)",
+          }}
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8"
-        >
+        <div className="hero-rise relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card px-4 py-1.5 font-[family-name:var(--font-mono)] text-[11px] font-medium tracking-[0.06em] text-foreground shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-gold-ink" aria-hidden="true" />
             <span>Stingray v0.1 · In Progress</span>
@@ -233,7 +227,7 @@ export function HomePage() {
               <span>Inspect data ledger</span>
             </RouteLink>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* =====================================================================
@@ -390,7 +384,7 @@ export function HomePage() {
               {JOURNEY_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="relative flex flex-col justify-between rounded-3xl border border-white/14 bg-white/[0.05] p-6 backdrop-blur-sm transition-colors hover:border-gold/40 hover:bg-white/[0.08]"
+                  className="relative flex flex-col justify-between rounded-3xl border border-white/14 bg-white/[0.06] p-6 transition-colors hover:border-gold/40 hover:bg-white/[0.09]"
                 >
                   <div>
                     <div className="flex items-center justify-between">
