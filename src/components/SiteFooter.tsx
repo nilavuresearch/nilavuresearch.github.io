@@ -5,12 +5,12 @@ import { NilavuMark } from "./NilavuMark.tsx";
 export function SiteFooter() {
   return (
     <footer className="overflow-hidden border-t border-border bg-background text-foreground">
-      <div className="mx-auto max-w-[1220px] px-5 pt-16 pb-10 sm:px-8">
+      <div className="mx-auto max-w-[1220px] px-5 pt-16 pb-8 sm:px-8">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
             <RouteLink to="/" className="inline-flex items-center gap-2.5 text-foreground">
               <NilavuMark className="h-7 w-7" tone="dark" />
-              <span className="text-[15px] font-semibold tracking-[-0.015em]">Nilavu</span>
+              <span className="text-[15px] font-semibold tracking-[0.015em]">Nilavu</span>
             </RouteLink>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               An independent AI research lab in India, building frontier intelligence from first
@@ -19,7 +19,7 @@ export function SiteFooter() {
             <p className="kicker mt-5 text-subtle">Est. December 2026 · India</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:col-span-6 md:justify-items-end">
+          <div className="grid grid-cols-2 gap-12 sm:gap-16 md:col-span-6 md:justify-self-end">
             <div>
               <p className="kicker text-subtle">Index</p>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
@@ -97,12 +97,12 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Subtle oversized paper-embossed wordmark */}
+      {/* Balanced edge-to-edge architectural wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none overflow-hidden px-4 leading-[0.78]"
+        className="pointer-events-none select-none overflow-hidden px-2 pt-1 pb-2 leading-[0.78]"
       >
-        <p className="text-center font-[family-name:var(--font-display)] text-[clamp(5rem,21vw,15.5rem)] font-medium tracking-[-0.04em] text-foreground/[0.045]">
+        <p className="text-center font-[family-name:var(--font-display)] text-[clamp(5.2rem,21.5vw,16.5rem)] font-medium tracking-[-0.045em] text-foreground/[0.065]">
           Nilavu
         </p>
       </div>

@@ -112,18 +112,28 @@ export function DataPage() {
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
+              const count = DATA_SOURCES.filter(
+                (s) => f.id === "all" || s.categoryTags.includes(f.id)
+              ).length;
               return (
                 <button
                   key={f.id}
                   type="button"
                   onClick={() => setFilter(f.id)}
-                  className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
                     active
                       ? "bg-foreground text-background"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {f.label}
+                  <span>{f.label}</span>
+                  <span
+                    className={`font-[family-name:var(--font-mono)] text-[10px] tabular-nums ${
+                      active ? "text-background/70" : "text-subtle"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -149,8 +159,9 @@ export function DataPage() {
                     <p className="font-[family-name:var(--font-mono)] text-xs text-foreground lg:col-span-3 tabular-nums">
                       {source.scale}
                     </p>
-                    <p className="text-xs text-muted-foreground lg:col-span-4">
-                      {source.reviewStatus}
+                    <p className="inline-flex items-center gap-2 text-xs text-muted-foreground lg:col-span-4">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/65" aria-hidden="true" />
+                      <span>{source.reviewStatus}</span>
                     </p>
                     <div className="flex lg:col-span-1 lg:justify-end">
                       <ChevronDown
@@ -162,7 +173,7 @@ export function DataPage() {
                   </button>
 
                   {open && (
-                    <div className="grid gap-8 border-t border-border bg-background/70 p-6 sm:p-8 lg:grid-cols-12">
+                    <div className="grid gap-8 border-t border-l-2 border-t-border border-l-foreground bg-background/75 p-6 sm:p-8 lg:grid-cols-12">
                       <div className="lg:col-span-7">
                         <p className="kicker text-subtle">Overview</p>
                         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground sm:text-[15px]">

@@ -299,14 +299,14 @@ export function ResearchPage() {
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="rounded-2xl border border-border bg-card p-8 shadow-paper lg:col-span-5">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+            <div className="flex flex-col rounded-2xl border border-border bg-card p-8 shadow-paper lg:col-span-5">
               <p className="kicker text-subtle">{track.category}</p>
               <h3 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-medium text-foreground">
                 {track.name}
               </h3>
 
-              <dl className="mt-7 space-y-5 border-t border-border pt-6">
+              <dl className="mt-7 flex-1 space-y-5 border-t border-border pt-6">
                 <div>
                   <dt className="kicker text-subtle">The Question</dt>
                   <dd className="mt-1.5 text-[15px] leading-relaxed font-medium text-foreground">
@@ -335,48 +335,63 @@ export function ResearchPage() {
             </div>
 
             <div className="flex flex-col justify-between gap-6 lg:col-span-7">
-              <div className="obsidian-surface overflow-hidden rounded-2xl p-7 text-background shadow-float sm:p-8">
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-[family-name:var(--font-mono)] text-[10.5px] tracking-[0.14em] text-white/55 uppercase">
-                    Interactive Flow · Click Any Stage
-                  </span>
-                  <span className="rounded-full border border-white/18 px-3 py-0.5 font-[family-name:var(--font-mono)] text-[10px] text-white/70 uppercase">
-                    Conceptual Only
-                  </span>
-                </div>
+              <div className="obsidian-surface flex flex-1 flex-col justify-between overflow-hidden rounded-2xl p-7 text-background shadow-float sm:p-8">
+                <div>
+                  <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-[family-name:var(--font-mono)] text-[10.5px] tracking-[0.14em] text-white/55 uppercase">
+                      Interactive Flow · Click Any Stage
+                    </span>
+                    <span className="rounded-full border border-white/18 px-3 py-0.5 font-[family-name:var(--font-mono)] text-[10px] text-white/70 uppercase">
+                      Conceptual Only
+                    </span>
+                  </div>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {track.nodes.map((node, idx) => {
-                    const isSel = node.id === selectedNode.id;
-                    return (
-                      <button
-                        key={node.id}
-                        type="button"
-                        onClick={() => setSelectedNodeId(node.id)}
-                        className={`flex cursor-pointer flex-col items-start rounded-xl border p-4 text-left transition-all ${
-                          isSel
-                            ? "border-background bg-background text-foreground"
-                            : "border-white/14 bg-white/[0.04] text-background hover:border-white/30"
-                        }`}
-                      >
-                        <span
-                          className={`font-[family-name:var(--font-mono)] text-[10px] ${
-                            isSel ? "text-subtle" : "text-white/50"
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {track.nodes.map((node, idx) => {
+                      const isSel = node.id === selectedNode.id;
+                      return (
+                        <button
+                          key={node.id}
+                          type="button"
+                          onClick={() => setSelectedNodeId(node.id)}
+                          className={`flex cursor-pointer flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+                            isSel
+                              ? "border-background bg-background text-foreground shadow-md"
+                              : "border-white/14 bg-white/[0.04] text-background hover:border-white/30 hover:bg-white/[0.08]"
                           }`}
                         >
-                          0{idx + 1}
-                        </span>
-                        <span className="mt-2 text-sm font-medium">{node.label}</span>
-                        <span
-                          className={`mt-1 font-[family-name:var(--font-mono)] text-[10.5px] ${
-                            isSel ? "text-muted-foreground" : "text-white/55"
-                          }`}
-                        >
-                          {node.sub}
-                        </span>
-                      </button>
-                    );
-                  })}
+                          <div className="flex items-center justify-between">
+                            <span
+                              className={`font-[family-name:var(--font-mono)] text-[10px] ${
+                                isSel ? "text-subtle" : "text-white/50"
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                            {idx < track.nodes.length - 1 && (
+                              <ArrowRight
+                                className={`hidden h-3 w-3 lg:block ${
+                                  isSel ? "text-foreground/45" : "text-white/25"
+                                }`}
+                              />
+                            )}
+                          </div>
+                          <div className="mt-5 flex flex-1 flex-col justify-between">
+                            <span className="block text-[13px] leading-snug font-medium">
+                              {node.label}
+                            </span>
+                            <span
+                              className={`mt-2 block font-[family-name:var(--font-mono)] text-[10px] leading-snug ${
+                                isSel ? "text-muted-foreground" : "text-white/55"
+                              }`}
+                            >
+                              {node.sub}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="mt-6 rounded-xl border border-white/12 bg-white/[0.04] p-5">
@@ -389,13 +404,13 @@ export function ResearchPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card px-7 py-5 shadow-paper">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card px-6 py-4 shadow-paper sm:flex-nowrap">
                 <p className="text-sm text-muted-foreground">
-                  Next: inspect how every training dataset is audited and credited.
+                  Next: inspect audited training datasets &amp; attribution.
                 </p>
                 <RouteLink
                   to="/data"
-                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-xs font-medium text-background transition-opacity hover:opacity-85"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-foreground px-5 py-2 text-xs font-medium text-background transition-opacity hover:opacity-85"
                 >
                   <span>Open Data Ledger</span>
                   <ArrowRight className="h-3.5 w-3.5" />
