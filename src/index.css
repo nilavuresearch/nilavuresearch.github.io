@@ -83,12 +83,16 @@
   }
 }
 
-/* Subtle 48px paper grid over cream background */
+/* Crisp 48px paper grid layered ABOVE subtle ambient warm glows (zero overlay washout, zero blur cost) */
 .paper-grid {
+  background-color: var(--color-background);
   background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.038) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(10, 10, 10, 0.052) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.052) 1px, transparent 1px),
+    radial-gradient(circle 360px at 8% 12%, rgba(239, 237, 230, 0.85), transparent 72%),
+    radial-gradient(circle 380px at 94% 28%, rgba(247, 234, 207, 0.55), transparent 72%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
 }
 
 /* Deep black-charcoal gradient for contrast bands, page heroes, and footer */
