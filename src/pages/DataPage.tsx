@@ -224,10 +224,10 @@ export function DataPage() {
               </div>
               <div className="lg:col-span-4 lg:text-right">
                 <RouteLink
-                  to="/roadmap"
+                  to="/principles"
                   className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-primary-deep transition-colors hover:bg-gold-soft"
                 >
-                  <span>Two-year roadmap</span>
+                  <span>Read our principles</span>
                   <ArrowRight className="h-4 w-4" />
                 </RouteLink>
               </div>

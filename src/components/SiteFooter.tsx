@@ -1,5 +1,6 @@
 import { ArrowUpRight, Globe, MapPin, ShieldCheck } from "lucide-react";
 import { RouteLink } from "../lib/router.tsx";
+import { NilavuMark } from "./NilavuMark.tsx";
 
 export function SiteFooter() {
   return (
@@ -8,16 +9,16 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-12">
           {/* Column 1: Brand / Crest + Motto Badge */}
           <div className="md:col-span-4">
-            <RouteLink to="/" className="inline-flex flex-col items-start text-primary-foreground" aria-label="Nilavu Home">
-              <img
-                src="/nilavu-logo.webp"
-                alt="Nilavu"
-                width={112}
-                height={112}
-                loading="lazy"
-                decoding="async"
-                className="h-24 w-24 rounded-2xl border border-white/10 object-cover"
-              />
+            <RouteLink to="/" className="inline-flex items-center gap-3 text-primary-foreground">
+              <NilavuMark className="h-10 w-10" tone="light" />
+              <div className="flex flex-col leading-none">
+                <span className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-[-0.01em]">
+                  Nilavu
+                </span>
+                <span className="mt-1 text-[9.5px] font-semibold tracking-[0.18em] text-primary-foreground/60 uppercase">
+                  Independent AI Lab · India
+                </span>
+              </div>
             </RouteLink>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-primary-foreground/70">
               An independent AI research lab in India, building frontier intelligence from first
@@ -48,11 +49,6 @@ export function SiteFooter() {
               <li>
                 <RouteLink to="/data" className="transition-colors hover:text-primary-foreground">
                   Open Data
-                </RouteLink>
-              </li>
-              <li>
-                <RouteLink to="/roadmap" className="transition-colors hover:text-primary-foreground">
-                  Roadmap
                 </RouteLink>
               </li>
               <li>

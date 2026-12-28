@@ -11,9 +11,6 @@ const ResearchPage = lazy(() =>
 const DataPage = lazy(() =>
   import("./pages/DataPage.tsx").then((m) => ({ default: m.DataPage }))
 );
-const RoadmapPage = lazy(() =>
-  import("./pages/RoadmapPage.tsx").then((m) => ({ default: m.RoadmapPage }))
-);
 const PrinciplesPage = lazy(() =>
   import("./pages/PrinciplesPage.tsx").then((m) => ({ default: m.PrinciplesPage }))
 );
@@ -22,7 +19,6 @@ const ROUTE_TITLES: Record<NilavuRoute, string> = {
   "/": "Nilavu — Independent AI Research Lab, India",
   "/research": "Research — Post-LLM Architectures & RLVR | Nilavu",
   "/data": "Open Data Provenance Ledger | Nilavu",
-  "/roadmap": "Two-Year Roadmap & Stingray v0.1 | Nilavu",
   "/principles": "Principles & Ownership | Nilavu",
 };
 
@@ -52,7 +48,6 @@ export default function App() {
           {route === "/" && <HomePage />}
           {route === "/research" && <ResearchPage />}
           {route === "/data" && <DataPage />}
-          {route === "/roadmap" && <RoadmapPage />}
           {route === "/principles" && <PrinciplesPage />}
         </Suspense>
       </main>

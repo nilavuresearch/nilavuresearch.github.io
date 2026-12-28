@@ -1,8 +1,8 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
-export type NilavuRoute = "/" | "/research" | "/data" | "/roadmap" | "/principles";
+export type NilavuRoute = "/" | "/research" | "/data" | "/principles";
 
-const VALID_ROUTES: NilavuRoute[] = ["/", "/research", "/data", "/roadmap", "/principles"];
+const VALID_ROUTES: NilavuRoute[] = ["/", "/research", "/data", "/principles"];
 
 function normalizePath(pathname: string): NilavuRoute {
   const clean = pathname.replace(/\/+$/, "") || "/";

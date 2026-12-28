@@ -74,33 +74,6 @@ const WHY_CARDS = [
   },
 ];
 
-const JOURNEY_STEPS = [
-  {
-    step: "01",
-    window: "Months 0–6",
-    title: "Stingray v0.1 & Foundation",
-    body: "Clean-data ingestion, provenance auditing, compact from-scratch pretraining, and baseline ablations.",
-  },
-  {
-    step: "02",
-    window: "Months 6–12",
-    title: "Evaluation & Scaling Laws",
-    body: "Controlled post-LLM comparisons under disciplined compute, plus honest records of negative findings.",
-  },
-  {
-    step: "03",
-    window: "Months 12–18",
-    title: "Verifiable Reasoning Loops",
-    body: "Deterministic verifier harnesses and self-play training over math, logic, and testable code tasks.",
-  },
-  {
-    step: "04",
-    window: "Months 18–24",
-    title: "Public Releases & Artifacts",
-    body: "Verified write-ups, Data Cards, and reproducible artifacts released when ready for independent scrutiny.",
-  },
-];
-
 const TRACK_CARDS = [
   {
     badge: "Track 01 · Architecture",
@@ -154,10 +127,10 @@ const LAB_UPDATES: {
   href?: string;
 }[] = [
   {
-    tag: "Active Work",
-    title: "Stingray v0.1 is in progress",
-    body: "Our only publicly named work underway—building clean pipelines, compact baselines, and reproducible tests.",
-    to: "/roadmap",
+    tag: "Principles",
+    title: "100% owned, zero debt",
+    body: "Every model weight, pipeline, and line of code belongs outright to Nilavu—built strictly from scratch.",
+    to: "/principles",
   },
   {
     tag: "Open Data",
@@ -357,73 +330,9 @@ export function HomePage() {
       </section>
 
       {/* =====================================================================
-          6. THE JOURNEY — Full-Bleed Dark Contrast Band
+          6. CORE RESEARCH DIRECTIONS — 3-Column White Cards
           ===================================================================== */}
-      <section className="gradient-ink grain-veil overflow-hidden py-20 text-primary-foreground sm:py-24">
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="eyebrow-dash text-gold">The Journey</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-primary-foreground sm:text-4xl">
-                Two years of work, built in quiet phases.
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-primary-foreground/70">
-              Stingray v0.1 is the only publicly named work in progress until future results are
-              ready to verify.
-            </p>
-          </div>
-
-          <div className="relative mt-14">
-            {/* Horizontal connecting rule on desktop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-9 right-8 left-8 hidden h-px bg-gold/25 lg:block"
-            />
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {JOURNEY_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="relative flex flex-col justify-between rounded-3xl border border-white/14 bg-white/[0.06] p-6 transition-colors hover:border-gold/40 hover:bg-white/[0.09]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-[family-name:var(--font-display)] text-3xl font-semibold text-gold tabular-nums">
-                        {item.step}
-                      </span>
-                      <span className="h-1.5 w-1.5 rotate-45 bg-gold/80" aria-hidden="true" />
-                    </div>
-                    <p className="mt-4 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.1em] text-primary-foreground/55 uppercase">
-                      {item.window}
-                    </p>
-                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-primary-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-primary-foreground/72">
-                      {item.body}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-12 flex justify-center">
-            <RouteLink
-              to="/roadmap"
-              className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-primary-deep shadow-lg transition-colors hover:bg-gold-soft"
-            >
-              <span>Explore the two-year roadmap</span>
-              <ArrowRight className="h-4 w-4" />
-            </RouteLink>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          7. CORE RESEARCH DIRECTIONS — 3-Column White Cards
-          ===================================================================== */}
-      <section className="bg-background py-20 sm:py-24">
+      <section className="border-t border-border bg-background py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-xl">
