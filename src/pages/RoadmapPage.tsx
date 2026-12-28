@@ -74,7 +74,7 @@ export function RoadmapPage() {
     <>
       <PageHero
         breadcrumb="Roadmap"
-        eyebrow="Two-Year Horizon"
+        eyebrow="Roadmap · Two-Year Horizon"
         titlePrefix="Two years of work,"
         titleAccent="built in quiet phases."
         description="Stingray v0.1 is the only publicly named work in progress. Unreleased research and future models stay confidential until results are ready to verify."
@@ -87,10 +87,11 @@ export function RoadmapPage() {
       />
 
       <section className="bg-background py-20 sm:py-24">
-        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          {/* Interactive Pill Tab Switcher */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="kicker text-subtle">Select a Phase</p>
-            <div className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1">
+            <p className="eyebrow-dash text-gold-ink">Select a Phase</p>
+            <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-secondary p-1.5">
               {PHASES.map((p) => {
                 const isSel = p.id === selected;
                 return (
@@ -99,9 +100,9 @@ export function RoadmapPage() {
                     type="button"
                     onClick={() => setSelected(p.id)}
                     aria-pressed={isSel}
-                    className={`cursor-pointer rounded-full px-4 py-1.5 font-[family-name:var(--font-mono)] text-[11px] font-medium transition-colors ${
+                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                       isSel
-                        ? "bg-foreground text-background"
+                        ? "bg-primary text-primary-foreground shadow-sm"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -112,7 +113,8 @@ export function RoadmapPage() {
             </div>
           </div>
 
-          <div className="mb-10 rounded-xl border border-border bg-card px-6 py-4">
+          {/* Scrubber */}
+          <div className="mb-10 rounded-2xl border border-border bg-card px-6 py-4 shadow-soft">
             <input
               type="range"
               min={0}
@@ -121,28 +123,30 @@ export function RoadmapPage() {
               value={selected}
               onChange={(e) => setSelected(Number(e.target.value))}
               aria-label="Scrub through the two-year roadmap phases"
-              className="w-full cursor-pointer accent-[#111110]"
+              className="w-full cursor-pointer accent-[#0d0d0d]"
             />
           </div>
 
-          <div className="grid gap-10 rounded-2xl border border-border bg-card p-8 shadow-paper sm:p-10 lg:grid-cols-12">
+          {/* Phase Detail Card */}
+          <div className="grid gap-8 rounded-[2.25rem] border border-border bg-card p-8 shadow-soft sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-[family-name:var(--font-mono)] text-[11px] text-subtle">
+                <span className="rounded-full bg-accent px-3.5 py-1 text-[11px] font-semibold text-foreground">
                   {phase.label} · {phase.window}
                 </span>
                 <span
-                  className={`rounded-full px-3 py-0.5 text-[11px] font-medium ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold ${
                     phase.active
-                      ? "bg-foreground text-background"
+                      ? "bg-primary text-primary-foreground"
                       : "border border-border text-muted-foreground"
                   }`}
                 >
+                  {phase.active && <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />}
                   {phase.status}
                 </span>
               </div>
 
-              <h2 className="mt-4 text-3xl font-medium text-foreground sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="mt-5 text-3xl font-semibold text-foreground sm:text-4xl lg:text-5xl">
                 {phase.title}
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -150,28 +154,31 @@ export function RoadmapPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border bg-background p-6 lg:col-span-5">
-              <p className="kicker text-subtle">Focus Areas</p>
-              <ul className="mt-4 divide-y divide-border">
+            <div className="rounded-3xl border border-border bg-background p-6 lg:col-span-5">
+              <p className="text-[10.5px] font-semibold tracking-[0.16em] text-gold-ink uppercase">
+                Focus Areas
+              </p>
+              <ul className="mt-4 space-y-3">
                 {phase.deliverables.map((d) => (
-                  <li key={d} className="py-3 text-sm text-foreground">
-                    {d}
+                  <li key={d} className="flex items-start gap-2.5 text-sm font-medium text-foreground">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-ink" aria-hidden="true" />
+                    <span>{d}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs text-subtle">
+              <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
                 Working editorial horizon—not a promise of public launch dates.
               </p>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-border bg-card px-7 py-5 shadow-soft">
             <p className="text-sm text-muted-foreground">
               Want to understand how Nilavu stays independent?
             </p>
             <RouteLink
               to="/principles"
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-xs font-medium text-background transition-opacity hover:opacity-85"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-deep"
             >
               <span>Read our principles</span>
               <ArrowRight className="h-3.5 w-3.5" />

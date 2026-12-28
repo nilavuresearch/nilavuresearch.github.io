@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#111110"/>
-  <defs>
-    <mask id="nm">
-      <rect width="64" height="64" fill="#fff"/>
-      <circle cx="40.5" cy="25" r="16.5" fill="#000"/>
-    </mask>
-  </defs>
-  <circle cx="32" cy="32" r="24" stroke="#FAF8F3" stroke-opacity="0.18" stroke-width="1.5"/>
-  <circle cx="32" cy="32" r="17" fill="#FAF8F3" mask="url(#nm)"/>
+  <rect width="64" height="64" rx="16" fill="#0A0A0A"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#CFA34E" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M38.5 14C26.074 14 16 24.074 16 36.5C16 46.81 22.942 55.498 32.4 58.13C24.53 55.28 19.5 47.72 19.5 39C19.5 27.678 28.678 18.5 40 18.5C43.17 18.5 46.17 19.22 48.85 20.51C46.07 16.56 42.54 14 38.5 14Z" fill="#FCFAF4" transform="translate(0 -4)"/>
+  <circle cx="43.5" cy="21" r="2.8" fill="#CFA34E"/>
 </svg>

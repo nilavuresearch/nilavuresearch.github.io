@@ -1,31 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Newsreader", ui-serif, Georgia, Cambria, serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Warm Paper Cream + Pure Obsidian Black (Monochrome Editorial AI Lab) */
-  --color-background: #faf8f3;
-  --color-surface: #f2efe7;
+  /* Warm Cream Paper + Obsidian Black Palette (reference aesthetic with black foreground) */
+  --color-background: #fcfaf4;
   --color-card: #ffffff;
+  --color-muted: #f2f0e7;
+  --color-secondary: #efede6;
+  --color-accent: #f7eacf;
 
-  --color-foreground: #111110;
-  --color-ink-soft: #2e2d2a;
-  --color-muted-foreground: #5c5a54;
-  --color-subtle: #78756d;
+  --color-foreground: #0a0a0a;
+  --color-muted-foreground: #525252;
 
-  /* Obsidian Ink Surfaces */
-  --color-ink: #0f0f0e;
-  --color-ink-elevated: #181816;
+  /* Black Foreground (replacing reference green) */
+  --color-primary: #0d0d0d;
+  --color-primary-deep: #050505;
+  --color-primary-foreground: #fcfaf4;
 
-  /* Crisp Warm-Stone Hairlines */
-  --color-border: #e3dfd5;
-  --color-border-strong: #c9c4b7;
+  /* Heritage Gold Accent */
+  --color-gold: #cfa34e;
+  --color-gold-soft: #efdcb0;
+  --color-gold-ink: #8a641b;
 
-  /* Delicate paper shadows */
-  --shadow-paper: 0 1px 2px rgba(17, 17, 16, 0.04), 0 10px 30px -16px rgba(17, 17, 16, 0.12);
-  --shadow-float: 0 2px 8px rgba(17, 17, 16, 0.05), 0 22px 50px -20px rgba(17, 17, 16, 0.18);
+  /* Warm Stone Border */
+  --color-border: #e2dfd6;
+
+  /* Soft Elevation Shadows */
+  --shadow-soft: 0 1px 2px rgba(10, 10, 10, 0.04), 0 14px 34px -14px rgba(10, 10, 10, 0.14);
+  --shadow-lift: 0 2px 6px rgba(10, 10, 10, 0.06), 0 24px 48px -18px rgba(10, 10, 10, 0.22);
 }
 
 :root {
@@ -35,7 +40,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
     background-color: var(--color-background);
     color: var(--color-foreground);
     overflow-x: clip;
@@ -45,7 +50,7 @@
     margin: 0;
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -53,10 +58,11 @@
 
   h1,
   h2,
-  h3 {
-    font-family: "Newsreader", ui-serif, Georgia, Cambria, serif;
-    font-weight: 500;
-    letter-spacing: -0.025em;
+  h3,
+  h4 {
+    font-family: "Fraunces", ui-serif, Georgia, Cambria, serif;
+    font-weight: 600;
+    letter-spacing: -0.024em;
     font-optical-sizing: auto;
     text-wrap: balance;
   }
@@ -67,26 +73,77 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-foreground);
+    outline: 2px solid var(--color-gold);
     outline-offset: 3px;
   }
 
   ::selection {
-    background-color: #111110;
-    color: #faf8f3;
+    background-color: rgba(207, 163, 78, 0.28);
+    color: #050505;
   }
 }
 
-/* Soft organic film texture for dark workbench panels */
-.obsidian-surface {
-  background: radial-gradient(circle at 80% 0%, #242320 0%, #111110 55%, #0c0c0b 100%);
+/* Subtle 48px paper grid over cream background */
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.038) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Subtle paper radial wash on hero */
-.paper-aura {
-  background:
-    radial-gradient(ellipse 68% 48% at 50% 8%, rgba(226, 221, 209, 0.65), transparent 72%),
-    #faf8f3;
+/* Deep black-charcoal gradient for contrast bands, page heroes, and footer */
+.gradient-ink {
+  background: linear-gradient(
+    135deg,
+    #030303 0%,
+    #080808 35%,
+    #141414 82%,
+    #1c1c1c 100%
+  );
+}
+
+/* Subtle warm gold radial sheen + organic grain overlay */
+.grain-veil {
+  position: relative;
+}
+
+.grain-veil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(207, 163, 78, 0.14), transparent 72%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 180px 180px;
+  opacity: 0.9;
+  mix-blend-mode: soft-light;
+}
+
+/* Marquee animation */
+@keyframes nilavu-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: nilavu-marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 @layer utilities {
@@ -94,26 +151,55 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .shadow-paper {
-    box-shadow: var(--shadow-paper);
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
   }
 
-  .shadow-float {
-    box-shadow: var(--shadow-float);
+  .shadow-lift {
+    box-shadow: var(--shadow-lift);
   }
 
-  .kicker {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  .eyebrow-dash {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
     font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
+  }
+
+  .eyebrow-dash::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background-color: var(--color-gold);
+    flex-shrink: 0;
+  }
+
+  .diamond-rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .diamond-rule::before,
+  .diamond-rule::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background-color: currentColor;
+    opacity: 0.14;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
   }
   *,
   *::before,

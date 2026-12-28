@@ -81,8 +81,8 @@ export function DataPage() {
   return (
     <>
       <PageHero
-        breadcrumb="Data Ledger"
-        eyebrow="Provenance & Permissions Ledger"
+        breadcrumb="Open Data"
+        eyebrow="Data · Provenance & Permissions Ledger"
         titlePrefix="Only data we can"
         titleAccent="account for."
         description="Zero pirated scrapes. Zero distillation from closed APIs. Every candidate corpus is reviewed for provenance, licensing clarity, and proper attribution."
@@ -95,94 +95,101 @@ export function DataPage() {
       />
 
       <section className="bg-background py-20 sm:py-24">
-        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
-          <div className="mb-10 border-l-2 border-foreground pl-5">
-            <p className="kicker text-subtle">Provenance Standard</p>
-            <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-foreground">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          {/* Distinction Callout */}
+          <div className="mb-10 rounded-3xl border border-gold/35 bg-accent/55 p-6 sm:p-8">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-gold-ink uppercase">
+              Provenance Standard
+            </p>
+            <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-foreground">
               <strong>Openly accessible</strong> is not the same as{" "}
               <strong>unrestricted public domain</strong>. Nilavu tracks attribution and license
               obligations separately for every subset rather than treating all open data as identical.
             </p>
           </div>
 
+          {/* Filter Pills */}
           <div
-            className="mb-8 inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1"
+            className="mb-8 inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-secondary p-1.5"
             role="group"
             aria-label="Filter data sources"
           >
             {FILTERS.map((f) => {
               const active = filter === f.id;
-              const count = DATA_SOURCES.filter(
-                (s) => f.id === "all" || s.categoryTags.includes(f.id)
-              ).length;
               return (
                 <button
                   key={f.id}
                   type="button"
                   onClick={() => setFilter(f.id)}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all ${
                     active
-                      ? "bg-foreground text-background"
+                      ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <span>{f.label}</span>
-                  <span
-                    className={`font-[family-name:var(--font-mono)] text-[10px] tabular-nums ${
-                      active ? "text-background/70" : "text-subtle"
-                    }`}
-                  >
-                    {count}
-                  </span>
+                  {f.label}
                 </button>
               );
             })}
           </div>
 
-          <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-paper">
+          {/* Accordion Cards */}
+          <div className="space-y-4">
             {visible.map((source) => {
               const open = expandedId === source.id;
               return (
-                <article key={source.id}>
+                <article
+                  key={source.id}
+                  className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-colors"
+                >
                   <button
                     type="button"
                     aria-expanded={open}
                     onClick={() => setExpandedId(open ? "" : source.id)}
-                    className="grid w-full cursor-pointer gap-3 p-6 text-left transition-colors hover:bg-surface/45 sm:p-7 lg:grid-cols-12 lg:items-center"
+                    className="grid w-full cursor-pointer gap-3 p-6 text-left transition-colors hover:bg-muted/40 sm:p-7 lg:grid-cols-12 lg:items-center"
                   >
                     <div className="lg:col-span-4">
-                      <h2 className="font-[family-name:var(--font-display)] text-2xl font-medium text-foreground">
+                      <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
                         {source.name}
                       </h2>
-                      <p className="mt-1 text-xs text-muted-foreground">{source.steward}</p>
+                      <p className="mt-1 text-xs font-medium text-muted-foreground">
+                        {source.steward}
+                      </p>
                     </div>
-                    <p className="font-[family-name:var(--font-mono)] text-xs text-foreground lg:col-span-3 tabular-nums">
+                    <p className="font-[family-name:var(--font-mono)] text-xs font-medium text-foreground lg:col-span-3 tabular-nums">
                       {source.scale}
                     </p>
-                    <p className="inline-flex items-center gap-2 text-xs text-muted-foreground lg:col-span-4">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/65" aria-hidden="true" />
-                      <span>{source.reviewStatus}</span>
-                    </p>
+                    <div className="lg:col-span-4">
+                      <span className="inline-flex rounded-full bg-secondary px-3.5 py-1 text-xs font-medium text-foreground">
+                        {source.reviewStatus}
+                      </span>
+                    </div>
                     <div className="flex lg:col-span-1 lg:justify-end">
-                      <ChevronDown
-                        className={`h-4 w-4 text-foreground transition-transform duration-200 ${
-                          open ? "rotate-180" : ""
-                        }`}
-                      />
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground">
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            open ? "rotate-180" : ""
+                          }`}
+                        />
+                      </span>
                     </div>
                   </button>
 
                   {open && (
-                    <div className="grid gap-8 border-t border-l-2 border-t-border border-l-foreground bg-background/75 p-6 sm:p-8 lg:grid-cols-12">
+                    <div className="grid gap-8 border-t border-border bg-background/70 p-6 sm:p-8 lg:grid-cols-12">
                       <div className="lg:col-span-7">
-                        <p className="kicker text-subtle">Overview</p>
+                        <p className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
+                          Overview
+                        </p>
                         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground sm:text-[15px]">
                           {source.summary}
                         </p>
                       </div>
                       <div className="lg:col-span-5">
-                        <p className="kicker text-subtle">License &amp; Attribution</p>
-                        <p className="mt-2 text-sm font-medium text-foreground">
+                        <p className="text-[10.5px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
+                          License &amp; Attribution
+                        </p>
+                        <p className="mt-2 text-sm font-semibold text-foreground">
                           {source.classification}
                         </p>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -192,7 +199,7 @@ export function DataPage() {
                           href={source.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-card px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
+                          className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2 text-xs font-semibold text-foreground shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground"
                         >
                           <span>Authoritative source</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -205,22 +212,25 @@ export function DataPage() {
             })}
           </div>
 
-          <div className="mt-14 grid gap-6 border-t border-border pt-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <p className="kicker text-subtle">Attribution Pledge</p>
-              <p className="mt-3 font-[family-name:var(--font-display)] text-2xl leading-snug font-medium text-foreground sm:text-3xl">
-                Every public model release from Nilavu will publish a clear Data Card crediting its
-                upstream open sources, licensing boundaries, and filtering notes.
-              </p>
-            </div>
-            <div className="lg:col-span-4 lg:text-right">
-              <RouteLink
-                to="/roadmap"
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
-              >
-                <span>Two-year roadmap</span>
-                <ArrowRight className="h-4 w-4" />
-              </RouteLink>
+          {/* Attribution Pledge Banner */}
+          <div className="gradient-ink grain-veil mt-16 overflow-hidden rounded-[2rem] p-8 text-primary-foreground shadow-lift sm:p-10">
+            <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8">
+                <p className="eyebrow-dash text-gold">Attribution Pledge</p>
+                <p className="mt-3 font-[family-name:var(--font-display)] text-2xl leading-snug font-medium text-primary-foreground sm:text-3xl">
+                  Every public model release from Nilavu will publish a clear Data Card crediting
+                  its upstream open sources, licensing boundaries, and filtering notes.
+                </p>
+              </div>
+              <div className="lg:col-span-4 lg:text-right">
+                <RouteLink
+                  to="/roadmap"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-primary-deep transition-colors hover:bg-gold-soft"
+                >
+                  <span>Two-year roadmap</span>
+                  <ArrowRight className="h-4 w-4" />
+                </RouteLink>
+              </div>
             </div>
           </div>
         </div>
