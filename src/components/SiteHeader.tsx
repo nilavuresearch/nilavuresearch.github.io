@@ -91,24 +91,19 @@ export function SiteHeader({ route }: SiteHeaderProps) {
           />
 
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-8">
-            {/* Crest + Two-Line Fraunces Wordmark */}
+            {/* Stacked Half-Moon Emblem over Nilavu Wordmark */}
             <RouteLink
               to="/"
-              className="group flex items-center gap-3 text-primary-foreground transition-opacity hover:opacity-95"
+              className="group flex flex-col items-center justify-center leading-none text-primary-foreground transition-opacity hover:opacity-90"
               aria-label="Nilavu Home"
             >
               <NilavuMark
                 className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:scale-105"
                 tone="light"
               />
-              <div className="flex flex-col leading-none">
-                <span className="font-[family-name:var(--font-display)] text-[1.15rem] font-semibold tracking-[-0.01em] text-primary-foreground">
-                  Nilavu
-                </span>
-                <span className="mt-0.5 text-[9.5px] font-semibold tracking-[0.18em] text-primary-foreground/60 uppercase">
-                  AI Research Lab · India
-                </span>
-              </div>
+              <span className="mt-0.5 font-[family-name:var(--font-display)] text-[0.82rem] font-semibold tracking-[0.06em] text-primary-foreground">
+                Nilavu
+              </span>
             </RouteLink>
 
             {/* Desktop Navigation */}
