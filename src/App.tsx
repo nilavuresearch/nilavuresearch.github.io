@@ -32,7 +32,7 @@ export default function App() {
       <div className="relative min-h-screen bg-background text-foreground">
         <a
           href="#main-content"
-          className="sr-only rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-primary-deep focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+          className="sr-only rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
         >
           Skip to main content
         </a>

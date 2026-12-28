@@ -1,4 +1,3 @@
-import { ChevronRight } from "lucide-react";
 import { RouteLink } from "../lib/router.tsx";
 
 export interface HeroStatChip {
@@ -24,41 +23,35 @@ export function PageHero({
   stats,
 }: PageHeroProps) {
   return (
-    <section className="gradient-ink grain-veil overflow-hidden pt-[148px] pb-16 text-primary-foreground sm:pt-[164px] sm:pb-20">
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-xs text-primary-foreground/65">
-          <RouteLink to="/" className="transition-colors hover:text-gold">
-            Home
+    <section className="border-b border-border bg-background pt-[128px] pb-14 text-foreground sm:pt-[144px] sm:pb-16">
+      <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+        <div className="flex items-center gap-2 font-[family-name:var(--font-mono)] text-[11px] text-subtle">
+          <RouteLink to="/" className="transition-colors hover:text-foreground">
+            nilavu
           </RouteLink>
-          <ChevronRight className="h-3.5 w-3.5 text-gold/70" />
-          <span className="font-medium text-primary-foreground">{breadcrumb}</span>
-        </nav>
+          <span>/</span>
+          <span className="text-foreground">{breadcrumb.toLowerCase().replace(/\s+/g, "-")}</span>
+        </div>
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="eyebrow-dash text-gold">{eyebrow}</p>
-            <h1 className="mt-4 text-4xl leading-[1.03] font-semibold tracking-[-0.03em] text-primary-foreground sm:text-5xl lg:text-[3.75rem]">
+            <p className="kicker text-subtle">{eyebrow}</p>
+            <h1 className="mt-3 text-4xl leading-[1.06] font-medium tracking-[-0.028em] text-foreground sm:text-5xl lg:text-[3.75rem]">
               {titlePrefix}{" "}
-              <span className="italic font-normal text-gold-soft">{titleAccent}</span>
+              <span className="italic font-normal text-ink-soft">{titleAccent}</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               {description}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3.5 backdrop-blur-sm"
-              >
-                <p className="font-[family-name:var(--font-display)] text-2xl font-semibold text-primary-foreground tabular-nums">
+              <div key={stat.label}>
+                <p className="font-[family-name:var(--font-display)] text-3xl font-medium tracking-[-0.02em] text-foreground tabular-nums">
                   {stat.value}
                 </p>
-                <p className="mt-0.5 text-[11px] font-medium tracking-[0.04em] text-primary-foreground/65">
-                  {stat.label}
-                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{stat.label}</p>
               </div>
             ))}
           </div>
