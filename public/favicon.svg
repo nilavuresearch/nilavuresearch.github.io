@@ -1,6 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="fm" cx="38%" cy="34%" r="66%" fx="34%" fy="30%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="58%" stop-color="#F6F1E6"/>
+      <stop offset="100%" stop-color="#CFC7B6"/>
+    </radialGradient>
+    <clipPath id="fc">
+      <circle cx="32" cy="32" r="19"/>
+    </clipPath>
+  </defs>
   <rect width="64" height="64" rx="16" fill="#0A0A0A"/>
   <rect x="1" y="1" width="62" height="62" rx="15" stroke="#CFA34E" stroke-opacity="0.45" stroke-width="1.5"/>
-  <path d="M38.5 14C26.074 14 16 24.074 16 36.5C16 46.81 22.942 55.498 32.4 58.13C24.53 55.28 19.5 47.72 19.5 39C19.5 27.678 28.678 18.5 40 18.5C43.17 18.5 46.17 19.22 48.85 20.51C46.07 16.56 42.54 14 38.5 14Z" fill="#FCFAF4" transform="translate(0 -4)"/>
-  <circle cx="43.5" cy="21" r="2.8" fill="#CFA34E"/>
+  <circle cx="32" cy="32" r="24" stroke="#FCFAF4" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="32" cy="32" r="19" fill="url(#fm)"/>
+  <g clip-path="url(#fc)" fill="#8C826E">
+    <circle cx="25.5" cy="27" r="6.4" opacity="0.22"/>
+    <circle cx="35.5" cy="23.5" r="4.5" opacity="0.14"/>
+    <circle cx="39.5" cy="34.5" r="5.8" opacity="0.22"/>
+    <circle cx="28" cy="40.5" r="5" opacity="0.14"/>
+    <circle cx="34" cy="31" r="2.3" opacity="0.24"/>
+    <circle cx="23" cy="35" r="1.8" opacity="0.18"/>
+  </g>
+  <circle cx="49" cy="15" r="2.6" fill="#CFA34E"/>
 </svg>
