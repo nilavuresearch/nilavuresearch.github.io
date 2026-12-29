@@ -4,12 +4,9 @@ interface NilavuMarkProps {
 }
 
 /**
- * Nilavu infinity-N brushed silver logo mark.
- * Use tone="light" on dark surfaces and tone="dark" on cream/white surfaces.
+ * Nilavu infinity-N brushed silver logo mark (no outer ring).
  */
-export function NilavuMark({ className = "w-9 h-9", tone = "light" }: NilavuMarkProps) {
-  const isLight = tone === "light";
-
+export function NilavuMark({ className = "w-9 h-9" }: NilavuMarkProps) {
   return (
     <img
       src="/nilavu-mark.webp"
@@ -18,9 +15,7 @@ export function NilavuMark({ className = "w-9 h-9", tone = "light" }: NilavuMark
       width={64}
       height={64}
       decoding="async"
-      className={`rounded-full bg-[#0b111d] object-cover ${
-        isLight ? "ring-1 ring-[#85858d]/45" : "ring-1 ring-[#0b111d]/15"
-      } ${className}`}
+      className={`rounded-full bg-[#0b111d] object-cover ${className}`}
     />
   );
 }
