@@ -10,20 +10,20 @@
   --color-card: #ffffff;
   --color-muted: #f2f0e7;
   --color-secondary: #efede6;
-  --color-accent: #f7eacf;
+  --color-accent: #e8eef3;
 
   --color-foreground: #0a0a0a;
   --color-muted-foreground: #525252;
 
-  /* Black Foreground (replacing reference green) */
+  /* Black Foreground */
   --color-primary: #0d0d0d;
   --color-primary-deep: #050505;
   --color-primary-foreground: #fcfaf4;
 
-  /* Heritage Gold Accent */
-  --color-gold: #cfa34e;
-  --color-gold-soft: #efdcb0;
-  --color-gold-ink: #8a641b;
+  /* Brushed Silver / Ice-Slate Accent (matched to logo) */
+  --color-gold: #c9d7e2;
+  --color-gold-soft: #e6edf2;
+  --color-gold-ink: #4d6272;
 
   /* Warm Stone Border */
   --color-border: #e2dfd6;
@@ -78,7 +78,7 @@
   }
 
   ::selection {
-    background-color: rgba(207, 163, 78, 0.28);
+    background-color: rgba(201, 215, 226, 0.42);
     color: #050505;
   }
 }
@@ -102,7 +102,7 @@
   );
 }
 
-/* Subtle warm gold radial sheen — zero SVG filter or blend-mode overhead during scroll */
+/* Subtle cool silver radial sheen — zero SVG filter or blend-mode overhead during scroll */
 .grain-veil {
   position: relative;
   contain: layout style paint;
@@ -114,7 +114,7 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(207, 163, 78, 0.14), transparent 72%),
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(201, 215, 226, 0.14), transparent 72%),
     radial-gradient(circle at 85% 90%, rgba(252, 250, 244, 0.04), transparent 55%);
 }
 
