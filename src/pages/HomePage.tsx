@@ -165,7 +165,7 @@ export function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle 340px at 8% 12%, rgba(239, 237, 230, 0.9), transparent 70%), radial-gradient(circle 360px at 94% 28%, rgba(226, 226, 230, 0.65), transparent 70%)",
+              "radial-gradient(circle 340px at 8% 12%, rgba(239, 237, 230, 0.9), transparent 70%), radial-gradient(circle 360px at 94% 28%, rgba(205, 205, 210, 0.55), transparent 70%)",
           }}
         />
 

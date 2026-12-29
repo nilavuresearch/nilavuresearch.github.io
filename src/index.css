@@ -10,7 +10,7 @@
   --color-card: #ffffff;
   --color-muted: #f2f0e7;
   --color-secondary: #efede6;
-  --color-accent: #ebebed;
+  --color-accent: #e0e0e4;
 
   --color-foreground: #0a0a0a;
   --color-muted-foreground: #525252;
@@ -20,10 +20,10 @@
   --color-primary-deep: #050505;
   --color-primary-foreground: #fcfaf4;
 
-  /* True Metallic Silver Accent */
-  --color-gold: #c8c8cc;
-  --color-gold-soft: #e6e6e8;
-  --color-gold-ink: #525256;
+  /* Dark Metallic Silver Accent */
+  --color-gold: #85858d;
+  --color-gold-soft: #a1a1a8;
+  --color-gold-ink: #3d3d42;
 
   /* Warm Stone Border */
   --color-border: #e2dfd6;
@@ -78,7 +78,7 @@
   }
 
   ::selection {
-    background-color: rgba(200, 200, 204, 0.45);
+    background-color: rgba(133, 133, 141, 0.35);
     color: #050505;
   }
 }
@@ -102,7 +102,7 @@
   );
 }
 
-/* Subtle metallic silver radial sheen — zero SVG filter or blend-mode overhead during scroll */
+/* Subtle dark silver radial sheen — zero SVG filter or blend-mode overhead during scroll */
 .grain-veil {
   position: relative;
   contain: layout style paint;
@@ -114,8 +114,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(200, 200, 204, 0.14), transparent 72%),
-    radial-gradient(circle at 85% 90%, rgba(252, 250, 244, 0.04), transparent 55%);
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(133, 133, 141, 0.16), transparent 72%),
+    radial-gradient(circle at 85% 90%, rgba(252, 250, 244, 0.035), transparent 55%);
 }
 
 /* Lightweight GPU-composited hero entrance */
