@@ -47,6 +47,11 @@ export function SiteFooter() {
                 </RouteLink>
               </li>
               <li>
+                <RouteLink to="/proofspace" className="transition-colors hover:text-primary-foreground">
+                  ProofSpace
+                </RouteLink>
+              </li>
+              <li>
                 <RouteLink to="/data" className="transition-colors hover:text-primary-foreground">
                   Open Data
                 </RouteLink>

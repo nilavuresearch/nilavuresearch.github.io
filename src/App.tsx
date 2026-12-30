@@ -6,6 +6,7 @@ import { HomePage } from "./pages/HomePage.tsx";
 
 const loadResearch = () => import("./pages/ResearchPage.tsx").then((m) => ({ default: m.ResearchPage }));
 const loadModels = () => import("./pages/ModelsPage.tsx").then((m) => ({ default: m.ModelsPage }));
+const loadProofSpace = () => import("./pages/ProofSpacePage.tsx").then((m) => ({ default: m.ProofSpacePage }));
 const loadData = () => import("./pages/DataPage.tsx").then((m) => ({ default: m.DataPage }));
 const loadSafety = () => import("./pages/SafetyPage.tsx").then((m) => ({ default: m.SafetyPage }));
 const loadNotes = () => import("./pages/NotesPage.tsx").then((m) => ({ default: m.NotesPage }));
@@ -15,6 +16,7 @@ const loadPrinciples = () => import("./pages/PrinciplesPage.tsx").then((m) => ({
 // Lazy-load secondary routes so initial load stays ultra-fast
 const ResearchPage = lazy(loadResearch);
 const ModelsPage = lazy(loadModels);
+const ProofSpacePage = lazy(loadProofSpace);
 const DataPage = lazy(loadData);
 const SafetyPage = lazy(loadSafety);
 const NotesPage = lazy(loadNotes);
@@ -25,6 +27,7 @@ const ROUTE_TITLES: Record<NilavuRoute, string> = {
   "/": "Nilavu — Independent AI Research Lab, India",
   "/research": "Research — Post-LLM Architectures & RLVR | Nilavu",
   "/models": "Models & Systems — Stingray v0.1 | Nilavu",
+  "/proofspace": "ProofSpace — Verifiable Reasoning Canvas | Nilavu",
   "/data": "Open Data Provenance Ledger | Nilavu",
   "/safety": "Verification & Responsible Science | Nilavu",
   "/notes": "Research Notes & Essays | Nilavu",
@@ -48,6 +51,7 @@ export default function App() {
       void Promise.all([
         loadResearch(),
         loadModels(),
+        loadProofSpace(),
         loadData(),
         loadSafety(),
         loadNotes(),
@@ -83,6 +87,7 @@ export default function App() {
           {route === "/" && <HomePage />}
           {route === "/research" && <ResearchPage />}
           {route === "/models" && <ModelsPage />}
+          {route === "/proofspace" && <ProofSpacePage />}
           {route === "/data" && <DataPage />}
           {route === "/safety" && <SafetyPage />}
           {route === "/notes" && <NotesPage />}

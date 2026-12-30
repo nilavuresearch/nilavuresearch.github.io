@@ -126,6 +126,12 @@ const LAB_UPDATES: {
   href?: string;
 }[] = [
   {
+    tag: "Prototype",
+    title: "Try ProofSpace — post-chatbot canvas",
+    body: "Explore structured concept graphs, multilingual views, binary RLVR checks, and exportable Proof Receipts right in your browser.",
+    to: "/proofspace",
+  },
+  {
     tag: "Models",
     title: "Stingray v0.1 system sheet",
     body: "Honest public specification summary—random initialization, audited data, and zero unverified benchmarks.",
@@ -142,12 +148,6 @@ const LAB_UPDATES: {
     title: "First-principles essays",
     body: "Four readable essays on global AI independence, post-LLM modeling, data provenance, and verifiable rewards.",
     to: "/notes",
-  },
-  {
-    tag: "Open Data",
-    title: "Provenance Ledger & Data Cards",
-    body: "Inspect The Common Pile v0.1, Common Corpus, and AIKosh alongside how we track upstream attribution.",
-    to: "/data",
   },
 ];
 
@@ -193,10 +193,10 @@ export function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </RouteLink>
             <RouteLink
-              to="/data"
+              to="/proofspace"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground shadow-soft transition-colors hover:bg-secondary"
             >
-              <span>Inspect data ledger</span>
+              <span>Try ProofSpace</span>
             </RouteLink>
           </div>
         </div>

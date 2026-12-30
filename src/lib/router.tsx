@@ -4,6 +4,7 @@ export type NilavuRoute =
   | "/"
   | "/research"
   | "/models"
+  | "/proofspace"
   | "/data"
   | "/safety"
   | "/notes"
@@ -14,6 +15,7 @@ const VALID_ROUTES: NilavuRoute[] = [
   "/",
   "/research",
   "/models",
+  "/proofspace",
   "/data",
   "/safety",
   "/notes",

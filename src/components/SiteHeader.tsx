@@ -7,8 +7,8 @@ const DESKTOP_NAV: { label: string; to: NilavuRoute }[] = [
   { label: "Home", to: "/" },
   { label: "Research", to: "/research" },
   { label: "Models", to: "/models" },
+  { label: "ProofSpace", to: "/proofspace" },
   { label: "Data", to: "/data" },
-  { label: "Notes", to: "/notes" },
   { label: "About", to: "/about" },
 ];
 
@@ -16,6 +16,7 @@ const MOBILE_NAV: { label: string; to: NilavuRoute }[] = [
   { label: "Home", to: "/" },
   { label: "Research", to: "/research" },
   { label: "Models", to: "/models" },
+  { label: "ProofSpace", to: "/proofspace" },
   { label: "Open Data", to: "/data" },
   { label: "Verification & Safety", to: "/safety" },
   { label: "Research Notes", to: "/notes" },
