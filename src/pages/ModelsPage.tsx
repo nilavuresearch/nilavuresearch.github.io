@@ -52,7 +52,7 @@ export function ModelsPage() {
     <>
       <PageHero
         breadcrumb="Models"
-        eyebrow="Models & Systems · From Scratch"
+        eyebrow="Models & Systems"
         titlePrefix="Built cleanly,"
         titleAccent="released when ready."
         description="Stingray v0.1 is the only work Nilavu names publicly. We share what is true and verifiable—zero cherry-picked benchmarks, zero vaporware."

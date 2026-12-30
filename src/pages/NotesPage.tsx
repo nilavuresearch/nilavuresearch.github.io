@@ -102,7 +102,7 @@ export function NotesPage() {
     <>
       <PageHero
         breadcrumb="Notes"
-        eyebrow="Research Notes · First-Principles Essays"
+        eyebrow="Research Notes"
         titlePrefix="Thinking out loud,"
         titleAccent="without the hype."
         description="Short, readable essays explaining why Nilavu exists, what questions drive our research, and how we think about data and verification."
@@ -191,7 +191,7 @@ export function NotesPage() {
           ) : (
             <>
               <div
-                className="mb-10 inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-secondary p-1.5"
+                className="mb-10 inline-flex flex-wrap gap-1.5 rounded-2xl border border-border bg-secondary p-1.5 sm:rounded-full"
                 role="group"
                 aria-label="Filter research notes"
               >

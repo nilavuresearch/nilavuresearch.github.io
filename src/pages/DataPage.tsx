@@ -82,7 +82,7 @@ export function DataPage() {
     <>
       <PageHero
         breadcrumb="Open Data"
-        eyebrow="Data · Provenance & Permissions Ledger"
+        eyebrow="Open Data Ledger"
         titlePrefix="Only data we can"
         titleAccent="account for."
         description="Zero pirated scrapes. Zero distillation from closed APIs. Every candidate corpus is reviewed for provenance, licensing clarity, and proper attribution."
@@ -110,7 +110,7 @@ export function DataPage() {
 
           {/* Filter Pills */}
           <div
-            className="mb-8 inline-flex flex-wrap gap-1.5 rounded-full border border-border bg-secondary p-1.5"
+            className="mb-8 inline-flex flex-wrap gap-1.5 rounded-2xl border border-border bg-secondary p-1.5 sm:rounded-full"
             role="group"
             aria-label="Filter data sources"
           >

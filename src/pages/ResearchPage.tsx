@@ -154,7 +154,7 @@ export function ResearchPage() {
     <>
       <PageHero
         breadcrumb="Research"
-        eyebrow="Research · Post-LLM & Verifiable Reasoning"
+        eyebrow="Post-LLM & RLVR"
         titlePrefix="Moving past surface"
         titleAccent="next-token guessing."
         description="Technical research directions pursued at Nilavu. We separate architectural hypotheses from demonstrated results—no invented benchmarks."

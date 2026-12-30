@@ -72,7 +72,7 @@ export function SafetyPage() {
     <>
       <PageHero
         breadcrumb="Safety"
-        eyebrow="Verification & Responsible Science"
+        eyebrow="Verification & Safety"
         titlePrefix="Trust requires"
         titleAccent="something checkable."
         description="Nilavu treats safety and scientific rigor as the same discipline: build transparently, verify objectively, and refuse to publish what cannot withstand scrutiny."

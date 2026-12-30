@@ -225,9 +225,16 @@ export function HomePage() {
           ===================================================================== */}
       <section aria-label="Nilavu at a glance" className="bg-background py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-2 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card shadow-soft sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="px-6 py-8 text-center sm:px-8">
+          <div className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card shadow-soft lg:grid-cols-4">
+            {STATS.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className={`px-5 py-7 text-center sm:px-8 sm:py-8 ${
+                  idx < 2 ? "border-b border-border lg:border-b-0" : ""
+                } ${idx % 2 === 0 ? "border-r border-border" : ""} ${
+                  idx === 1 ? "lg:border-r lg:border-border" : ""
+                }`}
+              >
                 <p className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.03em] text-primary tabular-nums sm:text-5xl">
                   {stat.value}
                 </p>
@@ -265,9 +272,19 @@ export function HomePage() {
                 &ldquo;World-class intelligence can be researched, understood, and built
                 independently from India—not merely rented from elsewhere.&rdquo;
               </blockquote>
-              <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-accent/65 px-5 py-2 text-[11px] font-semibold tracking-[0.16em] text-foreground uppercase">
-                <span className="h-1.5 w-1.5 rotate-45 bg-gold-ink" aria-hidden="true" />
-                <span>100% Owned · Zero Debt · Built from Scratch</span>
+              <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border border-gold/40 bg-accent/65 px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-foreground uppercase sm:rounded-full">
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-gold-ink" aria-hidden="true" />
+                  <span>100% Owned</span>
+                </span>
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-gold-ink" aria-hidden="true" />
+                  <span>Zero Debt</span>
+                </span>
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-gold-ink" aria-hidden="true" />
+                  <span>Built from Scratch</span>
+                </span>
               </div>
             </div>
 

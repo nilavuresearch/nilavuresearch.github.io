@@ -71,7 +71,7 @@ export function PrinciplesPage() {
     <>
       <PageHero
         breadcrumb="Principles"
-        eyebrow="Principles · How Nilavu Operates"
+        eyebrow="Principles & Ownership"
         titlePrefix="Independent by design,"
         titleAccent="rooted in India."
         description="Building frontier intelligence from India means holding ourselves to global scientific standards without taking shortcuts on ownership, data, or honesty."

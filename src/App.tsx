@@ -4,28 +4,22 @@ import { SiteHeader } from "./components/SiteHeader.tsx";
 import { SiteFooter } from "./components/SiteFooter.tsx";
 import { HomePage } from "./pages/HomePage.tsx";
 
+const loadResearch = () => import("./pages/ResearchPage.tsx").then((m) => ({ default: m.ResearchPage }));
+const loadModels = () => import("./pages/ModelsPage.tsx").then((m) => ({ default: m.ModelsPage }));
+const loadData = () => import("./pages/DataPage.tsx").then((m) => ({ default: m.DataPage }));
+const loadSafety = () => import("./pages/SafetyPage.tsx").then((m) => ({ default: m.SafetyPage }));
+const loadNotes = () => import("./pages/NotesPage.tsx").then((m) => ({ default: m.NotesPage }));
+const loadAbout = () => import("./pages/AboutPage.tsx").then((m) => ({ default: m.AboutPage }));
+const loadPrinciples = () => import("./pages/PrinciplesPage.tsx").then((m) => ({ default: m.PrinciplesPage }));
+
 // Lazy-load secondary routes so initial load stays ultra-fast
-const ResearchPage = lazy(() =>
-  import("./pages/ResearchPage.tsx").then((m) => ({ default: m.ResearchPage }))
-);
-const ModelsPage = lazy(() =>
-  import("./pages/ModelsPage.tsx").then((m) => ({ default: m.ModelsPage }))
-);
-const DataPage = lazy(() =>
-  import("./pages/DataPage.tsx").then((m) => ({ default: m.DataPage }))
-);
-const SafetyPage = lazy(() =>
-  import("./pages/SafetyPage.tsx").then((m) => ({ default: m.SafetyPage }))
-);
-const NotesPage = lazy(() =>
-  import("./pages/NotesPage.tsx").then((m) => ({ default: m.NotesPage }))
-);
-const AboutPage = lazy(() =>
-  import("./pages/AboutPage.tsx").then((m) => ({ default: m.AboutPage }))
-);
-const PrinciplesPage = lazy(() =>
-  import("./pages/PrinciplesPage.tsx").then((m) => ({ default: m.PrinciplesPage }))
-);
+const ResearchPage = lazy(loadResearch);
+const ModelsPage = lazy(loadModels);
+const DataPage = lazy(loadData);
+const SafetyPage = lazy(loadSafety);
+const NotesPage = lazy(loadNotes);
+const AboutPage = lazy(loadAbout);
+const PrinciplesPage = lazy(loadPrinciples);
 
 const ROUTE_TITLES: Record<NilavuRoute, string> = {
   "/": "Nilavu — Independent AI Research Lab, India",
@@ -47,6 +41,31 @@ export default function App() {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     }
   }, [route]);
+
+  // Warm lazy route chunks when browser is idle so nav transitions are instant
+  useEffect(() => {
+    const warm = () => {
+      void Promise.all([
+        loadResearch(),
+        loadModels(),
+        loadData(),
+        loadSafety(),
+        loadNotes(),
+        loadAbout(),
+        loadPrinciples(),
+      ]);
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warm, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(warm, 1200);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-background text-foreground">
