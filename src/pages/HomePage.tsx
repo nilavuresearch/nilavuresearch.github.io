@@ -13,7 +13,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { RouteLink, type NilavuRoute } from "../lib/router.tsx";
-import { NilavuMark } from "../components/NilavuMark.tsx";
 
 const MARQUEE_ITEMS = [
   "First-Principles AI",
@@ -127,28 +126,28 @@ const LAB_UPDATES: {
   href?: string;
 }[] = [
   {
-    tag: "Principles",
-    title: "100% owned, zero debt",
-    body: "Every model weight, pipeline, and line of code belongs outright to Nilavu—built strictly from scratch.",
-    to: "/principles",
+    tag: "Models",
+    title: "Stingray v0.1 system sheet",
+    body: "Honest public specification summary—random initialization, audited data, and zero unverified benchmarks.",
+    to: "/models",
+  },
+  {
+    tag: "Verification",
+    title: "Five gates before anything ships",
+    body: "Explore our interactive release-readiness standard covering provenance, reproducibility, and safety review.",
+    to: "/safety",
+  },
+  {
+    tag: "Research Notes",
+    title: "First-principles essays",
+    body: "Four readable essays on global AI independence, post-LLM modeling, data provenance, and verifiable rewards.",
+    to: "/notes",
   },
   {
     tag: "Open Data",
-    title: "Provenance Ledger published",
+    title: "Provenance Ledger & Data Cards",
     body: "Inspect The Common Pile v0.1, Common Corpus, and AIKosh alongside how we track upstream attribution.",
     to: "/data",
-  },
-  {
-    tag: "Research",
-    title: "Post-LLM & RLVR directions",
-    body: "Interactive conceptual diagrams comparing token-by-token guessing with hierarchical concepts and verifiable rewards.",
-    to: "/research",
-  },
-  {
-    tag: "Channels",
-    title: "Follow Nilavu on GitHub",
-    body: "All future public code, release artifacts, and technical documentation will live at github.com/nilavuresearch.",
-    href: "https://github.com/nilavuresearch",
   },
 ];
 
@@ -247,10 +246,18 @@ export function HomePage() {
       <section className="bg-background py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[2.25rem] border border-border bg-gradient-to-br from-card via-card to-muted p-8 shadow-soft sm:p-12 lg:p-16">
-            {/* Subtle watermarked crescent mark */}
-            <div className="pointer-events-none absolute -right-10 -bottom-10 opacity-[0.05]" aria-hidden="true">
-              <NilavuMark className="h-72 w-72" tone="dark" />
-            </div>
+            {/* Subtle geometric vector watermark (razor-sharp at any scale) */}
+            <svg
+              viewBox="0 0 280 280"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -bottom-12 h-72 w-72 text-foreground opacity-[0.045]"
+            >
+              <circle cx="140" cy="140" r="110" stroke="currentColor" strokeWidth="1.2" />
+              <circle cx="140" cy="140" r="78" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
+              <ellipse cx="140" cy="140" rx="122" ry="52" stroke="currentColor" strokeWidth="1.2" transform="rotate(-28 140 140)" />
+              <ellipse cx="140" cy="140" rx="122" ry="52" stroke="currentColor" strokeWidth="1.2" transform="rotate(28 140 140)" />
+            </svg>
 
             <div className="relative z-10 mx-auto max-w-3xl text-center">
               <p className="eyebrow-dash justify-center text-gold-ink">Our Research Dictum</p>

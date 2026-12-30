@@ -212,8 +212,37 @@ export function DataPage() {
             })}
           </div>
 
+          {/* Data Card Schema Preview */}
+          <div className="mt-14 overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/60 px-6 py-4">
+              <p className="font-[family-name:var(--font-mono)] text-[11px] font-semibold tracking-[0.14em] text-gold-ink uppercase">
+                Data Card Schema · Published Per Release
+              </p>
+              <span className="rounded-full bg-accent px-3 py-0.5 text-[10.5px] font-semibold text-foreground">
+                Gate G1 Standard
+              </span>
+            </div>
+            <div className="grid gap-5 p-6 sm:grid-cols-2 lg:grid-cols-3 sm:p-7">
+              {[
+                { field: "source_id", desc: "Canonical dataset name, version tag, and authoritative upstream URL." },
+                { field: "license_class", desc: "Exact legal category distinguishing public domain from CC-BY or permissive code." },
+                { field: "attribution_rule", desc: "Required upstream credit string preserved verbatim for every included subset." },
+                { field: "filtering_pipeline", desc: "Deduplication, language detection, toxicity, and PII scrubbing steps applied." },
+                { field: "known_gaps", desc: "Language skew, temporal cutoffs, and domains explicitly excluded." },
+                { field: "audit_status", desc: "Internal sign-off state confirming subset review before training ingestion." },
+              ].map((item) => (
+                <div key={item.field} className="rounded-2xl border border-border bg-background/70 p-4">
+                  <p className="font-[family-name:var(--font-mono)] text-xs font-semibold text-foreground">
+                    {item.field}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Attribution Pledge Banner */}
-          <div className="gradient-ink grain-veil mt-16 overflow-hidden rounded-[2rem] p-8 text-primary-foreground shadow-lift sm:p-10">
+          <div className="gradient-ink grain-veil mt-12 overflow-hidden rounded-[2rem] p-8 text-primary-foreground shadow-lift sm:p-10">
             <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
                 <p className="eyebrow-dash text-gold">Attribution Pledge</p>

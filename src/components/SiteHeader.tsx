@@ -3,10 +3,23 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RouteLink, type NilavuRoute } from "../lib/router.tsx";
 import { NilavuMark } from "./NilavuMark.tsx";
 
-const NAV_ITEMS: { label: string; to: NilavuRoute }[] = [
+const DESKTOP_NAV: { label: string; to: NilavuRoute }[] = [
   { label: "Home", to: "/" },
   { label: "Research", to: "/research" },
+  { label: "Models", to: "/models" },
   { label: "Data", to: "/data" },
+  { label: "Notes", to: "/notes" },
+  { label: "About", to: "/about" },
+];
+
+const MOBILE_NAV: { label: string; to: NilavuRoute }[] = [
+  { label: "Home", to: "/" },
+  { label: "Research", to: "/research" },
+  { label: "Models", to: "/models" },
+  { label: "Open Data", to: "/data" },
+  { label: "Verification & Safety", to: "/safety" },
+  { label: "Research Notes", to: "/notes" },
+  { label: "About", to: "/about" },
   { label: "Principles", to: "/principles" },
 ];
 
@@ -65,23 +78,26 @@ export function SiteHeader({ route }: SiteHeaderProps) {
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
-        {/* Primary Navbar — solid dark surface avoids expensive per-frame backdrop-blur */}
         <div
           className={`relative h-[4.5rem] border-b bg-primary-deep transition-shadow duration-200 ${
             scrolled ? "border-white/12 shadow-lg" : "border-white/8"
           }`}
         >
-          {/* Thin gold scroll progress hairline driven directly via ref + rAF */}
           <div
             ref={progressRef}
             className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-gold will-change-transform"
@@ -90,7 +106,6 @@ export function SiteHeader({ route }: SiteHeaderProps) {
           />
 
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-8">
-            {/* Crest + Two-Line Fraunces Wordmark */}
             <RouteLink
               to="/"
               className="group flex items-center gap-3 text-primary-foreground transition-opacity hover:opacity-95"
@@ -110,9 +125,8 @@ export function SiteHeader({ route }: SiteHeaderProps) {
               </div>
             </RouteLink>
 
-            {/* Desktop Navigation */}
             <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-              {NAV_ITEMS.map((item) => {
+              {DESKTOP_NAV.map((item) => {
                 const active = route === item.to;
                 return (
                   <RouteLink
@@ -130,7 +144,6 @@ export function SiteHeader({ route }: SiteHeaderProps) {
               })}
             </nav>
 
-            {/* Far Right CTA Pill + Mobile Menu Button */}
             <div className="flex items-center gap-3">
               <a
                 href="https://github.com/nilavuresearch"
@@ -157,7 +170,6 @@ export function SiteHeader({ route }: SiteHeaderProps) {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer — pure CSS state, zero motion bundle overhead */}
       {open && (
         <>
           <div
@@ -168,16 +180,16 @@ export function SiteHeader({ route }: SiteHeaderProps) {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="fixed top-[4.5rem] right-0 left-0 z-50 border-b border-gold/25 bg-primary-deep px-6 py-6 shadow-2xl lg:hidden"
+            className="fixed top-[4.5rem] right-0 left-0 z-50 max-h-[calc(100svh-4.5rem)] overflow-y-auto border-b border-gold/25 bg-primary-deep px-6 py-5 shadow-2xl lg:hidden"
           >
-            <div className="flex flex-col gap-1.5">
-              {NAV_ITEMS.map((item) => {
+            <div className="flex flex-col gap-1">
+              {MOBILE_NAV.map((item) => {
                 const active = route === item.to;
                 return (
                   <RouteLink
                     key={item.to}
                     to={item.to}
-                    className={`rounded-2xl px-4 py-3 font-[family-name:var(--font-display)] text-xl font-medium transition-colors ${
+                    className={`rounded-2xl px-4 py-2.5 font-[family-name:var(--font-display)] text-lg font-medium transition-colors ${
                       active
                         ? "bg-gold text-primary-deep"
                         : "text-primary-foreground/90 hover:bg-white/6"
@@ -188,7 +200,7 @@ export function SiteHeader({ route }: SiteHeaderProps) {
                 );
               })}
             </div>
-            <div className="mt-5 flex flex-wrap gap-3 border-t border-white/10 pt-5">
+            <div className="mt-4 flex flex-wrap gap-2.5 border-t border-white/10 pt-4">
               <a
                 href="https://github.com/nilavuresearch"
                 target="_blank"

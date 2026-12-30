@@ -4,12 +4,24 @@ import { SiteHeader } from "./components/SiteHeader.tsx";
 import { SiteFooter } from "./components/SiteFooter.tsx";
 import { HomePage } from "./pages/HomePage.tsx";
 
-// Lazy-load secondary routes so initial load only downloads the landing page
+// Lazy-load secondary routes so initial load stays ultra-fast
 const ResearchPage = lazy(() =>
   import("./pages/ResearchPage.tsx").then((m) => ({ default: m.ResearchPage }))
 );
+const ModelsPage = lazy(() =>
+  import("./pages/ModelsPage.tsx").then((m) => ({ default: m.ModelsPage }))
+);
 const DataPage = lazy(() =>
   import("./pages/DataPage.tsx").then((m) => ({ default: m.DataPage }))
+);
+const SafetyPage = lazy(() =>
+  import("./pages/SafetyPage.tsx").then((m) => ({ default: m.SafetyPage }))
+);
+const NotesPage = lazy(() =>
+  import("./pages/NotesPage.tsx").then((m) => ({ default: m.NotesPage }))
+);
+const AboutPage = lazy(() =>
+  import("./pages/AboutPage.tsx").then((m) => ({ default: m.AboutPage }))
 );
 const PrinciplesPage = lazy(() =>
   import("./pages/PrinciplesPage.tsx").then((m) => ({ default: m.PrinciplesPage }))
@@ -18,7 +30,11 @@ const PrinciplesPage = lazy(() =>
 const ROUTE_TITLES: Record<NilavuRoute, string> = {
   "/": "Nilavu — Independent AI Research Lab, India",
   "/research": "Research — Post-LLM Architectures & RLVR | Nilavu",
+  "/models": "Models & Systems — Stingray v0.1 | Nilavu",
   "/data": "Open Data Provenance Ledger | Nilavu",
+  "/safety": "Verification & Responsible Science | Nilavu",
+  "/notes": "Research Notes & Essays | Nilavu",
+  "/about": "About Nilavu — Independent AI Research Lab, India",
   "/principles": "Principles & Ownership | Nilavu",
 };
 
@@ -47,7 +63,11 @@ export default function App() {
         <Suspense fallback={<div className="min-h-screen bg-background" aria-hidden="true" />}>
           {route === "/" && <HomePage />}
           {route === "/research" && <ResearchPage />}
+          {route === "/models" && <ModelsPage />}
           {route === "/data" && <DataPage />}
+          {route === "/safety" && <SafetyPage />}
+          {route === "/notes" && <NotesPage />}
+          {route === "/about" && <AboutPage />}
           {route === "/principles" && <PrinciplesPage />}
         </Suspense>
       </main>

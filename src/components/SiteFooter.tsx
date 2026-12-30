@@ -30,20 +30,20 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Column 2: Explore */}
+          {/* Column 2: Research */}
           <div className="md:col-span-2">
             <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
-              Explore
+              Science
             </p>
             <ul className="mt-5 space-y-3 text-sm text-primary-foreground/75">
               <li>
-                <RouteLink to="/" className="transition-colors hover:text-primary-foreground">
-                  Home
+                <RouteLink to="/research" className="transition-colors hover:text-primary-foreground">
+                  Research
                 </RouteLink>
               </li>
               <li>
-                <RouteLink to="/research" className="transition-colors hover:text-primary-foreground">
-                  Research
+                <RouteLink to="/models" className="transition-colors hover:text-primary-foreground">
+                  Models
                 </RouteLink>
               </li>
               <li>
@@ -52,30 +52,37 @@ export function SiteFooter() {
                 </RouteLink>
               </li>
               <li>
-                <RouteLink to="/principles" className="transition-colors hover:text-primary-foreground">
-                  Principles
+                <RouteLink to="/safety" className="transition-colors hover:text-primary-foreground">
+                  Safety
                 </RouteLink>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: At a glance */}
+          {/* Column 3: Lab */}
           <div className="md:col-span-3">
             <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
-              At a glance
+              Organization
             </p>
             <ul className="mt-5 space-y-3 text-sm text-primary-foreground/75">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <li>
+                <RouteLink to="/notes" className="transition-colors hover:text-primary-foreground">
+                  Research Notes
+                </RouteLink>
+              </li>
+              <li>
+                <RouteLink to="/about" className="transition-colors hover:text-primary-foreground">
+                  About &amp; Brand Kit
+                </RouteLink>
+              </li>
+              <li>
+                <RouteLink to="/principles" className="transition-colors hover:text-primary-foreground">
+                  Principles
+                </RouteLink>
+              </li>
+              <li className="flex items-start gap-2 pt-1 text-xs text-primary-foreground/55">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
                 <span>Rooted in India · Global standard</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span>Audited open &amp; public-domain data</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span>Stingray v0.1 currently in progress</span>
               </li>
             </ul>
           </div>
@@ -119,11 +126,15 @@ export function SiteFooter() {
                   <ArrowUpRight className="h-3.5 w-3.5 text-gold/80" />
                 </a>
               </li>
+              <li className="flex items-start gap-2 pt-1 text-xs text-primary-foreground/55">
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+                <span>Audited open data · <Globe className="inline h-3 w-3" /> Stingray v0.1</span>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* Hairline Divider with Centered Gold Diamond */}
+        {/* Hairline Divider with Centered Metallic Silver Diamond */}
         <div className="diamond-rule mt-16 mb-7 text-primary-foreground">
           <span className="h-2 w-2 rotate-45 bg-gold" aria-hidden="true" />
         </div>

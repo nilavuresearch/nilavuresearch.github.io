@@ -421,6 +421,77 @@ export function ResearchPage() {
           </div>
         </div>
       </section>
+
+      {/* Conceptual Architecture Comparison Matrix (Zero Fake Metrics) */}
+      <section className="border-t border-border bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="eyebrow-dash text-gold-ink">Comparative Overview</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-foreground sm:text-4xl">
+              How these directions differ.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              A conceptual map comparing primary modeling units, training objectives, and key open
+              risks—no empirical leaderboard claims.
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-x-auto rounded-3xl border border-border bg-card shadow-soft">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <thead className="border-b border-border bg-secondary/65 font-[family-name:var(--font-mono)] text-[10.5px] tracking-[0.12em] text-gold-ink uppercase">
+                <tr>
+                  <th className="px-6 py-4 font-semibold">Direction</th>
+                  <th className="px-6 py-4 font-semibold">Primary Unit</th>
+                  <th className="px-6 py-4 font-semibold">Training Signal</th>
+                  <th className="px-6 py-4 font-semibold">Core Open Challenge</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                <tr className="hover:bg-muted/35">
+                  <td className="px-6 py-4 font-[family-name:var(--font-display)] text-base font-semibold text-foreground">
+                    Standard LLM
+                  </td>
+                  <td className="px-6 py-4 text-muted-foreground">Discrete subword token</td>
+                  <td className="px-6 py-4 text-muted-foreground">Next-token cross-entropy</td>
+                  <td className="px-6 py-4 text-muted-foreground">Sequential myopia &amp; surface mimicry</td>
+                </tr>
+                <tr className="hover:bg-muted/35">
+                  <td className="px-6 py-4 font-[family-name:var(--font-display)] text-base font-semibold text-foreground">
+                    NCM
+                  </td>
+                  <td className="px-6 py-4 text-muted-foreground">Hierarchical discrete concepts</td>
+                  <td className="px-6 py-4 text-muted-foreground">Coarse-to-fine block prediction</td>
+                  <td className="px-6 py-4 text-muted-foreground">Designing stable concept hierarchies</td>
+                </tr>
+                <tr className="hover:bg-muted/35">
+                  <td className="px-6 py-4 font-[family-name:var(--font-display)] text-base font-semibold text-foreground">
+                    LCM
+                  </td>
+                  <td className="px-6 py-4 text-muted-foreground">Continuous semantic vectors</td>
+                  <td className="px-6 py-4 text-muted-foreground">Concept → Concept transition</td>
+                  <td className="px-6 py-4 text-muted-foreground">Preserving crisp lexical detail</td>
+                </tr>
+                <tr className="hover:bg-muted/35">
+                  <td className="px-6 py-4 font-[family-name:var(--font-display)] text-base font-semibold text-foreground">
+                    LLM-JEPA
+                  </td>
+                  <td className="px-6 py-4 text-muted-foreground">Latent target embedding</td>
+                  <td className="px-6 py-4 text-muted-foreground">Paired generative + latent loss</td>
+                  <td className="px-6 py-4 text-muted-foreground">Avoiding representation collapse</td>
+                </tr>
+                <tr className="hover:bg-muted/35">
+                  <td className="px-6 py-4 font-[family-name:var(--font-display)] text-base font-semibold text-foreground">
+                    RLVR
+                  </td>
+                  <td className="px-6 py-4 text-muted-foreground">Full reasoning trajectory</td>
+                  <td className="px-6 py-4 text-muted-foreground">Deterministic verifier oracle</td>
+                  <td className="px-6 py-4 text-muted-foreground">Extending verification beyond formal domains</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
